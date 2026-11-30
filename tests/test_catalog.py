@@ -198,6 +198,24 @@ class CatalogValidationTests(unittest.TestCase):
 
         self.assertTrue(any("feedback" in error.lower() and "https" in error.lower() for error in errors))
 
+    def test_accepts_mailto_with_subject_query_parameters(self):
+        project = make_project(feedback_actions=[{
+            "kind": "support",
+            "label": {"zh": "邮件反馈", "en": "Email us"},
+            "url": "mailto:breet.jia@gmail.com?subject=%5BSample-App%5D%20Feedback",
+        }])
+
+        self.assertEqual(self.errors_for(project), [])
+
+    def test_rejects_featured_archived_conflict_and_missing_related_target(self):
+        conflict = make_project(featured=True, archived=True)
+        missing_related = make_project(
+            related_product={"id": "unknown-product", "note": {"zh": "试试另一款", "en": "Try another"}}
+        )
+
+        self.assertTrue(any("archived" in error.lower() for error in self.errors_for(conflict)))
+        self.assertTrue(any("related_product" in error.lower() for error in self.errors_for(missing_related)))
+
 
 if __name__ == "__main__":
     unittest.main()
