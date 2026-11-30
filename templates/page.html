@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="{{lang}}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="canonical" href="{{canonical}}">
+    <link rel="alternate" hreflang="zh-Hans" href="https://hddevteam.github.io/">
+    <link rel="alternate" hreflang="en" href="https://hddevteam.github.io/en/">
+    <link rel="alternate" hreflang="x-default" href="https://hddevteam.github.io/">
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <script defer src="/assets/js/catalog-filters.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{{skip_link}}</a>
+    <header class="site-header">
+      <a class="site-brand" href="{{brand_url}}">HD Dev Team</a>
+      <nav class="language-nav" aria-label="{{language_nav_label}}">
+        {{language_links}}
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">{{hero_kicker}}</p>
+        <h1 id="hero-title">{{hero_heading}}</h1>
+        <p class="hero-summary">{{hero_summary}}</p>
+        <a class="button button-primary" href="#products">{{browse_label}}</a>
+      </section>
+      <section class="catalog" id="products" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">{{catalog_kicker}}</p>
+            <h2 id="catalog-title">{{catalog_heading}}</h2>
+          </div>
+          <p>{{catalog_summary}}</p>
+        </div>
+        {{filter_panel}}
+        {{category_groups}}
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>{{footer_copy}}</p>
+      <a href="{{other_locale_url}}">{{other_locale_label}}</a>
+    </footer>
+  </body>
+</html>

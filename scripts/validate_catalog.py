@@ -1,0 +1,299 @@
+"""Validate the canonical product catalog without making network requests."""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+from urllib.parse import urlparse
+
+
+PROJECT_FORMS = {
+    "mobile_app",
+    "desktop_app",
+    "vscode_extension",
+    "browser_extension",
+    "web_app_demo",
+    "library_or_tool",
+}
+PLATFORMS = {
+    "ios",
+    "ipados",
+    "watchos",
+    "android",
+    "macos",
+    "windows",
+    "linux",
+    "vscode",
+    "browser",
+    "web",
+}
+SOURCE_STATUSES = {
+    "open_source",
+    "public_source_unlicensed",
+    "not_public",
+    "not_applicable",
+}
+READINESS = {"ready", "setup_required", "experimental"}
+ACTION_KINDS = {
+    "app_store",
+    "google_play",
+    "marketplace",
+    "browser_store",
+    "demo",
+    "website",
+    "repository",
+}
+FEEDBACK_KINDS = {
+    "support",
+    "app_review",
+    "google_play_review",
+    "marketplace_review",
+    "issues",
+    "discussions",
+}
+CATEGORIES = {
+    "writing_speaking_learning",
+    "family_health_care",
+    "device_photo_utilities",
+    "developer_tools",
+    "ai_demos_experiments",
+}
+STORE_PLATFORMS = {
+    "app_store": {"ios", "ipados", "macos", "watchos"},
+    "google_play": {"android"},
+    "marketplace": {"vscode"},
+    "browser_store": {"browser"},
+}
+FEEDBACK_PLATFORMS = {
+    "app_review": {"ios", "ipados", "macos", "watchos"},
+    "google_play_review": {"android"},
+    "marketplace_review": {"vscode"},
+}
+SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+
+
+def _is_https_url(value: object) -> bool:
+    if not isinstance(value, str):
+        return False
+    try:
+        parsed = urlparse(value.strip())
+    except ValueError:
+        return False
+    return parsed.scheme == "https" and bool(parsed.netloc)
+
+
+def _validate_bilingual(value: object, field: str, errors: list[str], context: str) -> None:
+    if not isinstance(value, dict):
+        errors.append(f"{context}: {field} must include zh and en text")
+        return
+    for locale in ("zh", "en"):
+        content = value.get(locale)
+        if not isinstance(content, str) or not content.strip():
+            errors.append(f"{context}: {field} is missing {locale} text")
+
+
+def _validate_labeled_url(
+    item: object,
+    *,
+    field: str,
+    kinds: set[str],
+    errors: list[str],
+    context: str,
+) -> dict:
+    if not isinstance(item, dict):
+        errors.append(f"{context}: {field} entry must be an object")
+        return {}
+    if item.get("kind") not in kinds:
+        errors.append(f"{context}: unsupported {field} kind {item.get('kind')!r}")
+    urls_by_locale = item.get("url_by_locale")
+    if urls_by_locale is None:
+        if not _is_https_url(item.get("url")):
+            errors.append(f"{context}: {field} URL must use HTTPS")
+    else:
+        if item.get("url") is not None:
+            errors.append(f"{context}: {field} must provide either url or url_by_locale, not both")
+        if not isinstance(urls_by_locale, dict) or set(urls_by_locale) != {"zh", "en"}:
+            errors.append(f"{context}: {field} url_by_locale must include exactly zh and en URLs")
+        else:
+            for locale in ("zh", "en"):
+                if not _is_https_url(urls_by_locale[locale]):
+                    errors.append(f"{context}: {field} {locale} URL must use HTTPS")
+    _validate_bilingual(item.get("label"), f"{field} label", errors, context)
+    return item
+
+
+def validate_catalog(catalog: dict) -> list[str]:
+    """Return actionable validation errors; an empty list means renderable."""
+    errors: list[str] = []
+    if not isinstance(catalog, dict):
+        return ["catalog must be an object"]
+    if catalog.get("schema_version") != 1:
+        errors.append("catalog schema_version must be 1")
+    projects = catalog.get("projects")
+    if not isinstance(projects, list):
+        return errors + ["catalog projects must be a list"]
+
+    seen_ids: set[str] = set()
+    for index, project in enumerate(projects):
+        context = f"project[{index}]"
+        if not isinstance(project, dict):
+            errors.append(f"{context} must be an object")
+            continue
+
+        project_id = project.get("id")
+        if not isinstance(project_id, str) or not SLUG.fullmatch(project_id):
+            errors.append(f"{context}: id must be a lowercase hyphenated slug")
+        elif project_id in seen_ids:
+            errors.append(f"{context}: duplicate id {project_id!r}")
+        else:
+            seen_ids.add(project_id)
+
+        _validate_bilingual(project.get("name"), "name", errors, context)
+        _validate_bilingual(project.get("summary"), "summary", errors, context)
+
+        if project.get("primary_category") not in CATEGORIES:
+            errors.append(f"{context}: unsupported primary_category {project.get('primary_category')!r}")
+        if project.get("project_form") not in PROJECT_FORMS:
+            errors.append(f"{context}: unsupported project_form {project.get('project_form')!r}")
+
+        platforms = project.get("platforms")
+        if not isinstance(platforms, list) or not platforms:
+            errors.append(f"{context}: platforms must be a non-empty list")
+            platforms = []
+        else:
+            for platform in platforms:
+                if platform not in PLATFORMS:
+                    errors.append(f"{context}: unsupported platform {platform!r}")
+            if len(set(platform for platform in platforms if isinstance(platform, str))) != len(platforms):
+                errors.append(f"{context}: platforms must not contain duplicates")
+
+        source_status = project.get("source_status")
+        if source_status not in SOURCE_STATUSES:
+            errors.append(f"{context}: unsupported source_status {source_status!r}")
+        repository_url = project.get("repository_url")
+        license_name = project.get("license")
+        if source_status == "open_source":
+            if not _is_https_url(repository_url) or "github.com/" not in repository_url:
+                errors.append(f"{context}: open_source requires a public GitHub repository URL")
+            if not isinstance(license_name, str) or not license_name.strip():
+                errors.append(f"{context}: open_source requires a verified license")
+        elif source_status == "public_source_unlicensed":
+            if not _is_https_url(repository_url) or "github.com/" not in repository_url:
+                errors.append(f"{context}: public_source_unlicensed requires a public GitHub repository URL")
+            if license_name:
+                errors.append(f"{context}: public_source_unlicensed must not claim a license")
+        elif source_status in {"not_public", "not_applicable"} and (repository_url or license_name):
+            errors.append(f"{context}: {source_status} must not include repository_url or license")
+
+        if project.get("readiness") not in READINESS:
+            errors.append(f"{context}: unsupported readiness {project.get('readiness')!r}")
+
+        actions = project.get("actions")
+        if not isinstance(actions, list) or not actions:
+            errors.append(f"{context}: at least one public action is required")
+            actions = []
+        primary_count = 0
+        for action_index, raw_action in enumerate(actions):
+            action_context = f"{context} action[{action_index}]"
+            action = _validate_labeled_url(
+                raw_action,
+                field="action",
+                kinds=ACTION_KINDS,
+                errors=errors,
+                context=action_context,
+            )
+            if not action:
+                continue
+            if action.get("primary") is True:
+                primary_count += 1
+            elif action.get("primary") not in (False, None):
+                errors.append(f"{action_context}: primary must be a boolean")
+
+            kind = action.get("kind")
+            action_platforms = action.get("platforms")
+            required_platforms = STORE_PLATFORMS.get(kind)
+            if required_platforms and (not isinstance(action_platforms, list) or not action_platforms):
+                errors.append(f"{action_context}: {kind} requires one or more platforms")
+            elif action_platforms is not None:
+                if not isinstance(action_platforms, list) or not action_platforms:
+                    errors.append(f"{action_context}: platforms must be a non-empty list")
+                else:
+                    for platform in action_platforms:
+                        if platform not in PLATFORMS or platform not in platforms:
+                            errors.append(f"{action_context}: platform {platform!r} must match a project platform")
+                        elif required_platforms and platform not in required_platforms:
+                            errors.append(f"{action_context}: {kind} platform {platform!r} is incompatible")
+                    if len(set(platform for platform in action_platforms if isinstance(platform, str))) != len(action_platforms):
+                        errors.append(f"{action_context}: platforms must not contain duplicates")
+
+        if primary_count != 1:
+            errors.append(f"{context}: exactly one primary action is required")
+
+        feedback_actions = project.get("feedback_actions")
+        if not isinstance(feedback_actions, list) or not feedback_actions:
+            errors.append(f"{context}: at least one feedback destination is required")
+            feedback_actions = []
+        for feedback_index, raw_feedback in enumerate(feedback_actions):
+            feedback_context = f"{context} feedback[{feedback_index}]"
+            feedback = _validate_labeled_url(
+                raw_feedback,
+                field="feedback",
+                kinds=FEEDBACK_KINDS,
+                errors=errors,
+                context=feedback_context,
+            )
+            if feedback:
+                feedback_platforms = feedback.get("platforms")
+                required_platforms = FEEDBACK_PLATFORMS.get(feedback.get("kind"))
+                if required_platforms and (not isinstance(feedback_platforms, list) or not feedback_platforms):
+                    errors.append(f"{feedback_context}: {feedback.get('kind')} requires one or more platforms")
+                elif feedback_platforms is not None:
+                    if not isinstance(feedback_platforms, list) or not feedback_platforms:
+                        errors.append(f"{feedback_context}: platforms must be a non-empty list")
+                    else:
+                        for platform in feedback_platforms:
+                            if platform not in PLATFORMS or platform not in platforms:
+                                errors.append(f"{feedback_context}: platform {platform!r} must match a project platform")
+                            elif required_platforms and platform not in required_platforms:
+                                errors.append(f"{feedback_context}: {feedback.get('kind')} platform {platform!r} is incompatible")
+
+        evidence = project.get("evidence")
+        if not isinstance(evidence, list) or not evidence:
+            errors.append(f"{context}: at least one evidence entry is required")
+            continue
+        for evidence_index, item in enumerate(evidence):
+            evidence_context = f"{context} evidence[{evidence_index}]"
+            if not isinstance(item, dict) or not _is_https_url(item.get("url")):
+                errors.append(f"{evidence_context}: URL must use HTTPS")
+                continue
+            try:
+                date.fromisoformat(item.get("verified_at", ""))
+            except (TypeError, ValueError):
+                errors.append(f"{evidence_context}: verified_at must be an ISO date")
+
+    return errors
+
+
+def main() -> int:
+    catalog_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("data/projects.json")
+    try:
+        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        print(f"Could not read catalog {catalog_path}: {error}", file=sys.stderr)
+        return 2
+
+    errors = validate_catalog(catalog)
+    if errors:
+        for error in errors:
+            print(f"ERROR: {error}")
+        print(f"Catalog validation failed: {len(errors)} error(s)")
+        return 1
+    print(f"Catalog validation passed: {len(catalog['projects'])} project(s)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

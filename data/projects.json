@@ -1,0 +1,965 @@
+{
+  "schema_version": 1,
+  "projects": [
+    {
+      "id": "scriptpace",
+      "name": {"zh": "稿随 ScriptPace", "en": "ScriptPace"},
+      "summary": {
+        "zh": "在 Mac 上进行语音跟随提词与录制，并用 iPhone 排练、Apple Watch 遥控。",
+        "en": "Voice-following prompting and recording on Mac, with iPhone rehearsal and a free Apple Watch remote."
+      },
+      "primary_category": "writing_speaking_learning",
+      "project_form": "desktop_app",
+      "platforms": ["macos", "ios", "ipados", "watchos"],
+      "source_status": "not_public",
+      "readiness": "ready",
+      "actions": [
+        {
+          "kind": "app_store",
+          "platforms": ["macos", "ios", "ipados", "watchos"],
+          "primary": true,
+          "label": {"zh": "在 App Store 获取", "en": "Get on the App Store"},
+          "url": "https://apps.apple.com/app/id6805241939"
+        },
+        {
+          "kind": "website",
+          "primary": false,
+          "label": {"zh": "查看产品介绍", "en": "Explore the product"},
+          "url": "https://scriptpace.github.io/"
+        }
+      ],
+      "feedback_actions": [
+        {
+          "kind": "app_review",
+          "platforms": ["ios"],
+          "label": {"zh": "在 App Store 留下评价", "en": "Review on the App Store"},
+          "url": "https://apps.apple.com/app/id6805241939?action=write-review"
+        },
+        {
+          "kind": "support",
+          "label": {"zh": "联系产品支持", "en": "Contact product support"},
+          "url_by_locale": {
+            "zh": "https://scriptpace.github.io/zh-hans/support.html",
+            "en": "https://scriptpace.github.io/en/support.html"
+          }
+        }
+      ],
+      "evidence": [
+        {"url": "https://scriptpace.github.io/", "verified_at": "2026-11-30"},
+        {"url": "https://scriptpace.github.io/zh-hans/support.html", "verified_at": "2026-11-30"},
+        {"url": "https://scriptpace.github.io/en/support.html", "verified_at": "2026-11-30"},
+        {"url": "https://apps.apple.com/app/id6805241939", "verified_at": "2026-11-30"}
+      ]
+    },
+    {
+      "id": "displaypreset",
+      "name": {"zh": "DisplayPreset", "en": "DisplayPreset"},
+      "summary": {
+        "zh": "在 Mac 上保存并快速恢复多显示器布局。",
+        "en": "Save and quickly restore multi-display arrangements on Mac."
+      },
+      "primary_category": "device_photo_utilities",
+      "project_form": "desktop_app",
+      "platforms": ["macos"],
+      "source_status": "not_public",
+      "readiness": "ready",
+      "actions": [
+        {
+          "kind": "app_store",
+          "platforms": ["macos"],
+          "primary": true,
+          "label": {"zh": "在 Mac App Store 获取", "en": "Get on the Mac App Store"},
+          "url": "https://apps.apple.com/app/id6804091344"
+        },
+        {
+          "kind": "website",
+          "primary": false,
+          "label": {"zh": "查看产品介绍", "en": "Explore the product"},
+          "url": "https://displayset.github.io/"
+        }
+      ],
+      "feedback_actions": [
+        {
+          "kind": "app_review",
+          "platforms": ["macos"],
+          "label": {"zh": "在 App Store 留下评价", "en": "Review on the App Store"},
+          "url": "https://apps.apple.com/app/id6804091344?action=write-review"
+        },
+        {
+          "kind": "support",
+          "label": {"zh": "联系产品支持", "en": "Contact product support"},
+          "url_by_locale": {
+            "zh": "https://displayset.github.io/zh-hans-support.html",
+            "en": "https://displayset.github.io/support.html"
+          }
+        }
+      ],
+      "evidence": [
+        {"url": "https://displayset.github.io/", "verified_at": "2026-11-30"},
+        {"url": "https://displayset.github.io/zh-hans-support.html", "verified_at": "2026-11-30"},
+        {"url": "https://displayset.github.io/support.html", "verified_at": "2026-11-30"},
+        {"url": "https://apps.apple.com/app/id6804091344", "verified_at": "2026-11-30"}
+      ]
+    },
+    {
+      "id": "lexisprig",
+      "name": {"zh": "拾词贴 LexiSprig", "en": "LexiSprig"},
+      "summary": {
+        "zh": "拍摄生活场景，把照片中的事物变成多语词卡和场景短文。",
+        "en": "Turn everyday photos into multilingual vocabulary cards and short, contextual stories."
+      },
+      "primary_category": "writing_speaking_learning",
+      "project_form": "mobile_app",
+      "platforms": ["ios", "ipados"],
+      "source_status": "not_public",
+      "readiness": "ready",
+      "actions": [
+        {
+          "kind": "app_store",
+          "platforms": ["ios", "ipados"],
+          "primary": true,
+          "label": {"zh": "在 App Store 获取", "en": "Get on the App Store"},
+          "url": "https://apps.apple.com/app/id6818102711"
+        },
+        {
+          "kind": "website",
+          "primary": false,
+          "label": {"zh": "查看产品介绍", "en": "Explore the product"},
+          "url": "https://lexisprig-app.github.io/"
+        }
+      ],
+      "feedback_actions": [
+        {
+          "kind": "app_review",
+          "platforms": ["ios"],
+          "label": {"zh": "在 App Store 留下评价", "en": "Review on the App Store"},
+          "url": "https://apps.apple.com/app/id6818102711?action=write-review"
+        },
+        {
+          "kind": "support",
+          "label": {"zh": "联系产品支持", "en": "Contact product support"},
+          "url": "https://lexisprig-app.github.io/support.html"
+        }
+      ],
+      "evidence": [
+        {"url": "https://lexisprig-app.github.io/", "verified_at": "2026-11-30"},
+        {"url": "https://apps.apple.com/app/id6818102711", "verified_at": "2026-11-30"}
+      ]
+    },
+    {
+      "id": "alwayson-ai",
+      "name": {"zh": "备问 AlwaysOn AI", "en": "AlwaysOn AI"},
+      "summary": {
+        "zh": "使用设备端模型，在弱网或离线场景提供问答、翻译等辅助。",
+        "en": "Use on-device models for questions, translation, and other help when the network is weak or unavailable."
+      },
+      "primary_category": "ai_demos_experiments",
+      "project_form": "mobile_app",
+      "platforms": ["ios", "ipados", "android"],
+      "source_status": "not_public",
+      "readiness": "ready",
+      "actions": [
+        {
+          "kind": "app_store",
+          "platforms": ["ios", "ipados"],
+          "primary": true,
+          "label": {"zh": "在 App Store 获取", "en": "Get on the App Store"},
+          "url": "https://apps.apple.com/app/id6776050238"
+        },
+        {
+          "kind": "google_play",
+          "platforms": ["android"],
+          "primary": false,
+          "label": {"zh": "在 Google Play 获取", "en": "Get on Google Play"},
+          "url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.beiwen"
+        },
+        {
+          "kind": "website",
+          "primary": false,
+          "label": {"zh": "查看产品介绍", "en": "Explore the product"},
+          "url": "https://beiwen-app.github.io/"
+        }
+      ],
+      "feedback_actions": [
+        {
+          "kind": "app_review",
+          "platforms": ["ios"],
+          "label": {"zh": "在 App Store 留下评价", "en": "Review on the App Store"},
+          "url": "https://apps.apple.com/app/id6776050238?action=write-review"
+        },
+        {
+          "kind": "google_play_review",
+          "platforms": ["android"],
+          "label": {"zh": "在 Google Play 留下评价", "en": "Review on Google Play"},
+          "url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.beiwen&showAllReviews=true"
+        },
+        {
+          "kind": "support",
+          "label": {"zh": "联系产品支持", "en": "Contact product support"},
+          "url": "https://beiwen-app.github.io/support.html"
+        }
+      ],
+      "evidence": [
+        {"url": "https://beiwen-app.github.io/", "verified_at": "2026-11-30"},
+        {"url": "https://apps.apple.com/app/id6776050238", "verified_at": "2026-11-30"},
+        {"url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.beiwen", "verified_at": "2026-11-30"}
+      ]
+    },
+    {
+      "id": "inspirationdraft",
+      "name": {"zh": "灵感稿 InspirationDraft", "en": "InspirationDraft"},
+      "summary": {
+        "zh": "随手记录灵感，再按自己的节奏整理和发展；可选用设备端 AI 获取创作方向。",
+        "en": "Capture ideas as they come, then organize and develop them with optional on-device AI guidance."
+      },
+      "primary_category": "writing_speaking_learning",
+      "project_form": "mobile_app",
+      "platforms": ["ios", "ipados"],
+      "source_status": "not_public",
+      "readiness": "ready",
+      "actions": [
+        {
+          "kind": "app_store",
+          "platforms": ["ios", "ipados"],
+          "primary": true,
+          "label": {"zh": "在 App Store 获取", "en": "Get on the App Store"},
+          "url": "https://apps.apple.com/app/id6772732983"
+        },
+        {
+          "kind": "website",
+          "primary": false,
+          "label": {"zh": "查看产品介绍", "en": "Explore the product"},
+          "url": "https://inspiration-draft.github.io/"
+        }
+      ],
+      "feedback_actions": [
+        {
+          "kind": "app_review",
+          "platforms": ["ios"],
+          "label": {"zh": "在 App Store 留下评价", "en": "Review on the App Store"},
+          "url": "https://apps.apple.com/app/id6772732983?action=write-review"
+        },
+        {
+          "kind": "support",
+          "label": {"zh": "联系产品支持", "en": "Contact product support"},
+          "url": "https://inspiration-draft.github.io/support.html"
+        }
+      ],
+      "evidence": [
+        {"url": "https://inspiration-draft.github.io/", "verified_at": "2026-11-30"},
+        {"url": "https://apps.apple.com/app/id6772732983", "verified_at": "2026-11-30"}
+      ]
+    },
+    {
+      "id": "wristmark",
+      "name": {"zh": "时扣 WristMark", "en": "WristMark"},
+      "summary": {
+        "zh": "用 Apple Watch 记录会议或课堂内容，离线转写并整理要点与后续行动。",
+        "en": "Record meetings or classes from Apple Watch, transcribe offline, and organize notes and follow-up actions."
+      },
+      "primary_category": "device_photo_utilities",
+      "project_form": "mobile_app",
+      "platforms": ["ios", "ipados", "watchos"],
+      "source_status": "not_public",
+      "readiness": "ready",
+      "actions": [
+        {
+          "kind": "app_store",
+          "platforms": ["ios", "ipados", "watchos"],
+          "primary": true,
+          "label": {"zh": "在 App Store 获取", "en": "Get on the App Store"},
+          "url": "https://apps.apple.com/app/id6762519498"
+        },
+        {
+          "kind": "website",
+          "primary": false,
+          "label": {"zh": "查看产品介绍", "en": "Explore the product"},
+          "url": "https://wristmark-app.github.io/"
+        }
+      ],
+      "feedback_actions": [
+        {
+          "kind": "app_review",
+          "platforms": ["ios"],
+          "label": {"zh": "在 App Store 留下评价", "en": "Review on the App Store"},
+          "url": "https://apps.apple.com/app/id6762519498?action=write-review"
+        },
+        {
+          "kind": "support",
+          "label": {"zh": "联系产品支持", "en": "Contact product support"},
+          "url": "https://wristmark-app.github.io/support.html"
+        }
+      ],
+      "evidence": [
+        {"url": "https://wristmark-app.github.io/", "verified_at": "2026-11-30"},
+        {"url": "https://apps.apple.com/app/id6762519498", "verified_at": "2026-11-30"}
+      ]
+    },
+    {
+      "id": "baby-care",
+      "name": {"zh": "Baby Care", "en": "Baby Care"},
+      "summary": {
+        "zh": "记录喂养、睡眠、生长与日常护理，帮助家庭追踪婴儿成长。",
+        "en": "Track feeding, sleep, growth, and everyday care to follow a baby's milestones."
+      },
+      "primary_category": "family_health_care",
+      "project_form": "mobile_app",
+      "platforms": ["ios", "ipados", "android"],
+      "source_status": "not_public",
+      "readiness": "ready",
+      "actions": [
+        {
+          "kind": "app_store",
+          "platforms": ["ios", "ipados"],
+          "primary": true,
+          "label": {"zh": "在 App Store 获取", "en": "Get on the App Store"},
+          "url": "https://apps.apple.com/app/id589372727"
+        },
+        {
+          "kind": "google_play",
+          "platforms": ["android"],
+          "primary": false,
+          "label": {"zh": "在 Google Play 获取", "en": "Get on Google Play"},
+          "url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.babycare"
+        },
+        {
+          "kind": "google_play",
+          "platforms": ["android"],
+          "primary": false,
+          "label": {"zh": "在 Google Play 获取 Baby Care Plus", "en": "Get Baby Care Plus on Google Play"},
+          "url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.babycareplus"
+        },
+        {
+          "kind": "website",
+          "primary": false,
+          "label": {"zh": "查看产品介绍", "en": "Explore the product"},
+          "url": "https://hddevteam.github.io/BabyCareIOS/"
+        }
+      ],
+      "feedback_actions": [
+        {
+          "kind": "app_review",
+          "platforms": ["ios"],
+          "label": {"zh": "在 App Store 留下评价", "en": "Review on the App Store"},
+          "url": "https://apps.apple.com/app/id589372727?action=write-review"
+        },
+        {
+          "kind": "google_play_review",
+          "platforms": ["android"],
+          "label": {"zh": "评价 Google Play 免费版", "en": "Review the free Google Play edition"},
+          "url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.babycare&showAllReviews=true"
+        },
+        {
+          "kind": "google_play_review",
+          "platforms": ["android"],
+          "label": {"zh": "评价 Google Play Plus 版", "en": "Review Baby Care Plus on Google Play"},
+          "url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.babycareplus&showAllReviews=true"
+        }
+      ],
+      "evidence": [
+        {"url": "https://hddevteam.github.io/BabyCareIOS/", "verified_at": "2026-11-30"},
+        {"url": "https://apps.apple.com/app/id589372727", "verified_at": "2026-11-30"},
+        {"url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.babycare", "verified_at": "2026-11-30"},
+        {"url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.babycareplus", "verified_at": "2026-11-30"}
+      ]
+    },
+    {
+      "id": "family-health-tracker",
+      "name": {"zh": "家庭健康记录 Family Health Tracker", "en": "Family Health Tracker"},
+      "summary": {
+        "zh": "为全家记录健康信息和家庭健康日记。",
+        "en": "Keep a private health journal and track health details for the whole family."
+      },
+      "primary_category": "family_health_care",
+      "project_form": "mobile_app",
+      "platforms": ["ios", "ipados"],
+      "source_status": "not_public",
+      "readiness": "ready",
+      "actions": [
+        {
+          "kind": "app_store",
+          "platforms": ["ios", "ipados"],
+          "primary": true,
+          "label": {"zh": "在 App Store 获取", "en": "Get on the App Store"},
+          "url": "https://apps.apple.com/app/id948578265"
+        },
+        {
+          "kind": "website",
+          "primary": false,
+          "label": {"zh": "查看产品介绍", "en": "Explore the product"},
+          "url": "https://hddevteam.github.io/family-health-tracker-ios/"
+        }
+      ],
+      "feedback_actions": [
+        {
+          "kind": "app_review",
+          "platforms": ["ios"],
+          "label": {"zh": "在 App Store 留下评价", "en": "Review on the App Store"},
+          "url": "https://apps.apple.com/app/id948578265?action=write-review"
+        }
+      ],
+      "evidence": [
+        {"url": "https://hddevteam.github.io/family-health-tracker-ios/", "verified_at": "2026-11-30"},
+        {"url": "https://apps.apple.com/app/id948578265", "verified_at": "2026-11-30"}
+      ]
+    },
+    {
+      "id": "smart-photo-sync",
+      "name": {"zh": "Smart Photo Sync", "en": "Smart Photo Sync"},
+      "summary": {
+        "zh": "为 Pentax/Ricoh 相机传输照片，并使用手机查看相机内容或进行远程控制。",
+        "en": "Transfer photos from Pentax/Ricoh cameras and use a phone to browse or remotely control the camera."
+      },
+      "primary_category": "device_photo_utilities",
+      "project_form": "mobile_app",
+      "platforms": ["ios", "ipados", "android"],
+      "source_status": "not_public",
+      "readiness": "ready",
+      "actions": [
+        {
+          "kind": "app_store",
+          "platforms": ["ios", "ipados"],
+          "primary": true,
+          "label": {"zh": "在 App Store 获取", "en": "Get on the App Store"},
+          "url": "https://apps.apple.com/app/id1260957200"
+        },
+        {
+          "kind": "google_play",
+          "platforms": ["android"],
+          "primary": false,
+          "label": {"zh": "在 Google Play 获取", "en": "Get on Google Play"},
+          "url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.pentaxphotosync"
+        },
+        {
+          "kind": "website",
+          "primary": false,
+          "label": {"zh": "查看产品介绍", "en": "Explore the product"},
+          "url": "https://hddevteam.github.io/pentaxPhotoSync81/"
+        }
+      ],
+      "feedback_actions": [
+        {
+          "kind": "app_review",
+          "platforms": ["ios"],
+          "label": {"zh": "在 App Store 留下评价", "en": "Review on the App Store"},
+          "url": "https://apps.apple.com/app/id1260957200?action=write-review"
+        },
+        {
+          "kind": "google_play_review",
+          "platforms": ["android"],
+          "label": {"zh": "在 Google Play 留下评价", "en": "Review on Google Play"},
+          "url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.pentaxphotosync&showAllReviews=true"
+        },
+        {
+          "kind": "support",
+          "label": {"zh": "联系产品支持", "en": "Contact product support"},
+          "url_by_locale": {
+            "zh": "https://hddevteam.github.io/pentaxPhotoSync81/#contact-zh",
+            "en": "https://hddevteam.github.io/pentaxPhotoSync81/#contact-en"
+          }
+        }
+      ],
+      "evidence": [
+        {"url": "https://hddevteam.github.io/pentaxPhotoSync81/", "verified_at": "2026-11-30"},
+        {"url": "https://hddevteam.github.io/pentaxPhotoSync81/#contact-zh", "verified_at": "2026-11-30"},
+        {"url": "https://hddevteam.github.io/pentaxPhotoSync81/#contact-en", "verified_at": "2026-11-30"},
+        {"url": "https://apps.apple.com/app/id1260957200", "verified_at": "2026-11-30"},
+        {"url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.pentaxphotosync", "verified_at": "2026-11-30"}
+      ]
+    },
+    {
+      "id": "memoirai",
+      "name": {"zh": "MemoirAI", "en": "AIMemoir"},
+      "summary": {
+        "zh": "通过提示式日记记录并整理家庭故事与个人回忆。",
+        "en": "Capture and organize family stories and personal memories through guided journaling."
+      },
+      "primary_category": "writing_speaking_learning",
+      "project_form": "mobile_app",
+      "platforms": ["ios", "ipados"],
+      "source_status": "not_public",
+      "readiness": "ready",
+      "actions": [
+        {
+          "kind": "app_store",
+          "platforms": ["ios", "ipados"],
+          "primary": true,
+          "label": {"zh": "在 App Store 获取", "en": "Get on the App Store"},
+          "url": "https://apps.apple.com/app/id6757685983"
+        },
+        {
+          "kind": "website",
+          "primary": false,
+          "label": {"zh": "查看产品介绍", "en": "Explore the product"},
+          "url": "https://hddevteam.github.io/MemoirAI/"
+        }
+      ],
+      "feedback_actions": [
+        {
+          "kind": "app_review",
+          "platforms": ["ios"],
+          "label": {"zh": "在 App Store 留下评价", "en": "Review on the App Store"},
+          "url": "https://apps.apple.com/app/id6757685983?action=write-review"
+        },
+        {
+          "kind": "support",
+          "label": {"zh": "联系产品支持", "en": "Contact product support"},
+          "url": "https://hddevteam.github.io/MemoirAI/support.html"
+        }
+      ],
+      "evidence": [
+        {"url": "https://hddevteam.github.io/MemoirAI/", "verified_at": "2026-11-30"},
+        {"url": "https://apps.apple.com/app/id6757685983", "verified_at": "2026-11-30"}
+      ]
+    },
+    {
+      "id": "timers4me",
+      "name": {"zh": "Timers4Me 计时器", "en": "Timers4Me Timer & Stopwatch"},
+      "summary": {
+        "zh": "创建多个计时器、使用秒表或闹钟，并查看计时历史。",
+        "en": "Create multiple timers, use a stopwatch or alarm, and review timer history."
+      },
+      "primary_category": "device_photo_utilities",
+      "project_form": "mobile_app",
+      "platforms": ["android"],
+      "source_status": "not_public",
+      "readiness": "ready",
+      "actions": [
+        {
+          "kind": "google_play",
+          "platforms": ["android"],
+          "primary": true,
+          "label": {"zh": "在 Google Play 获取免费版", "en": "Get the free edition on Google Play"},
+          "url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.timers4me"
+        },
+        {
+          "kind": "google_play",
+          "platforms": ["android"],
+          "primary": false,
+          "label": {"zh": "在 Google Play 获取 Pro 版", "en": "Get the Pro edition on Google Play"},
+          "url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.timers4meplus"
+        }
+      ],
+      "feedback_actions": [
+        {
+          "kind": "google_play_review",
+          "platforms": ["android"],
+          "label": {"zh": "评价 Google Play 免费版", "en": "Review the free Google Play edition"},
+          "url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.timers4me&showAllReviews=true"
+        },
+        {
+          "kind": "google_play_review",
+          "platforms": ["android"],
+          "label": {"zh": "评价 Google Play Pro 版", "en": "Review the Pro edition on Google Play"},
+          "url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.timers4meplus&showAllReviews=true"
+        }
+      ],
+      "evidence": [
+        {"url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.timers4me", "verified_at": "2026-11-30"},
+        {"url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.timers4meplus", "verified_at": "2026-11-30"}
+      ]
+    },
+    {
+      "id": "server-website-monitor-android",
+      "name": {"zh": "Server & Website Monitor", "en": "Server & Website Monitor"},
+      "summary": {
+        "zh": "把 Android 手机或平板变成网络监控工具，查看网站和服务器状态及图表。",
+        "en": "Turn an Android phone or tablet into a network monitor for website and server status and charts."
+      },
+      "primary_category": "device_photo_utilities",
+      "project_form": "mobile_app",
+      "platforms": ["android"],
+      "source_status": "not_public",
+      "readiness": "ready",
+      "actions": [
+        {
+          "kind": "google_play",
+          "platforms": ["android"],
+          "primary": true,
+          "label": {"zh": "在 Google Play 获取免费版", "en": "Get the free edition on Google Play"},
+          "url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.servermonitor"
+        },
+        {
+          "kind": "google_play",
+          "platforms": ["android"],
+          "primary": false,
+          "label": {"zh": "在 Google Play 获取 Pro 版", "en": "Get the Pro edition on Google Play"},
+          "url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.servermonitorplus"
+        }
+      ],
+      "feedback_actions": [
+        {
+          "kind": "google_play_review",
+          "platforms": ["android"],
+          "label": {"zh": "评价 Google Play 免费版", "en": "Review the free Google Play edition"},
+          "url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.servermonitor&showAllReviews=true"
+        },
+        {
+          "kind": "google_play_review",
+          "platforms": ["android"],
+          "label": {"zh": "评价 Google Play Pro 版", "en": "Review the Pro edition on Google Play"},
+          "url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.servermonitorplus&showAllReviews=true"
+        }
+      ],
+      "evidence": [
+        {"url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.servermonitor", "verified_at": "2026-11-30"},
+        {"url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.servermonitorplus", "verified_at": "2026-11-30"}
+      ]
+    },
+    {
+      "id": "crossword-paper-maker",
+      "name": {"zh": "Crossword Paper Maker", "en": "Crossword Paper Maker"},
+      "summary": {
+        "zh": "把词汇表制作成填字或填空练习，调整版式并导出 PDF 打印。",
+        "en": "Turn word lists into crossword or fill-in worksheets, adjust the layout, and export print-ready PDFs."
+      },
+      "primary_category": "writing_speaking_learning",
+      "project_form": "mobile_app",
+      "platforms": ["android"],
+      "source_status": "not_public",
+      "readiness": "ready",
+      "actions": [
+        {
+          "kind": "google_play",
+          "platforms": ["android"],
+          "primary": true,
+          "label": {"zh": "在 Google Play 获取", "en": "Get on Google Play"},
+          "url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.crosswords"
+        }
+      ],
+      "feedback_actions": [
+        {
+          "kind": "google_play_review",
+          "platforms": ["android"],
+          "label": {"zh": "在 Google Play 留下评价", "en": "Review on Google Play"},
+          "url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.crosswords&showAllReviews=true"
+        }
+      ],
+      "evidence": [
+        {"url": "https://play.google.com/store/apps/details?id=com.luckyxmobile.crosswords", "verified_at": "2026-11-30"}
+      ]
+    },
+    {
+      "id": "server-monitor-uwp",
+      "name": {"zh": "Server Monitor for UWP（旧版）", "en": "Server Monitor for UWP (Legacy)"},
+      "summary": {
+        "zh": "Windows UWP 网络监控应用旧版源码，支持网站及常见服务器协议；需要使用 Visual Studio 从源码构建。",
+        "en": "Legacy Windows UWP source for monitoring websites and common server protocols; build it with Visual Studio."
+      },
+      "primary_category": "device_photo_utilities",
+      "project_form": "desktop_app",
+      "platforms": ["windows"],
+      "source_status": "open_source",
+      "repository_url": "https://github.com/hddevteam/ServerMonitor-for-UWP",
+      "license": "LGPL-2.1",
+      "readiness": "setup_required",
+      "actions": [
+        {
+          "kind": "repository",
+          "platforms": ["windows"],
+          "primary": true,
+          "label": {"zh": "查看源码和构建说明", "en": "View source and build instructions"},
+          "url": "https://github.com/hddevteam/ServerMonitor-for-UWP"
+        }
+      ],
+      "feedback_actions": [
+        {
+          "kind": "issues",
+          "platforms": ["windows"],
+          "label": {"zh": "在 GitHub 提交问题", "en": "Report an issue on GitHub"},
+          "url": "https://github.com/hddevteam/ServerMonitor-for-UWP/issues"
+        }
+      ],
+      "evidence": [
+        {"url": "https://github.com/hddevteam/ServerMonitor-for-UWP", "verified_at": "2026-11-30"},
+        {"url": "https://github.com/hddevteam/ServerMonitor-for-UWP/blob/master/LICENSE", "verified_at": "2026-11-30"},
+        {"url": "https://github.com/hddevteam/ServerMonitor-for-UWP/releases/tag/v1.0.0", "verified_at": "2026-11-30"}
+      ]
+    },
+    {
+      "id": "speechify",
+      "name": {"zh": "Speechify", "en": "Speechify"},
+      "summary": {
+        "zh": "在 VS Code 把文本转换为语音；可配置 Azure Speech 或本地语音引擎，安装后需配置语音服务。",
+        "en": "Convert text to speech in VS Code with Azure Speech or local engines; configure a speech provider after installation."
+      },
+      "primary_category": "developer_tools",
+      "project_form": "vscode_extension",
+      "platforms": ["vscode", "macos", "windows", "linux"],
+      "source_status": "open_source",
+      "repository_url": "https://github.com/hddevteam/speechify",
+      "license": "MIT",
+      "readiness": "setup_required",
+      "actions": [
+        {
+          "kind": "marketplace",
+          "platforms": ["vscode"],
+          "primary": true,
+          "label": {"zh": "从 VS Code Marketplace 安装", "en": "Install from the VS Code Marketplace"},
+          "url": "https://marketplace.visualstudio.com/items?itemName=luckyXmobile.speechify"
+        },
+        {
+          "kind": "repository",
+          "platforms": ["vscode"],
+          "primary": false,
+          "label": {"zh": "查看开源代码", "en": "View open-source code"},
+          "url": "https://github.com/hddevteam/speechify"
+        },
+        {
+          "kind": "website",
+          "primary": false,
+          "label": {"zh": "查看使用说明", "en": "Read the product guide"},
+          "url": "https://hddevteam.github.io/speechify/"
+        }
+      ],
+      "feedback_actions": [
+        {
+          "kind": "issues",
+          "platforms": ["vscode"],
+          "label": {"zh": "在 GitHub 提交问题或建议", "en": "Share feedback on GitHub"},
+          "url": "https://github.com/hddevteam/speechify/issues"
+        }
+      ],
+      "evidence": [
+        {"url": "https://marketplace.visualstudio.com/items?itemName=luckyXmobile.speechify", "verified_at": "2026-11-30"},
+        {"url": "https://github.com/hddevteam/speechify", "verified_at": "2026-11-30"},
+        {"url": "https://github.com/hddevteam/speechify/blob/main/LICENSE", "verified_at": "2026-11-30"}
+      ]
+    },
+    {
+      "id": "oneclick-markdown-converter",
+      "name": {"zh": "OneClick Markdown Converter", "en": "OneClick Markdown Converter"},
+      "summary": {
+        "zh": "在 VS Code 中转换 Word、Excel、PDF 和 PowerPoint 文档；部分 PDF 图片功能需要 Poppler。",
+        "en": "Convert Word, Excel, PDF, and PowerPoint documents in VS Code; some PDF image features require Poppler."
+      },
+      "primary_category": "developer_tools",
+      "project_form": "vscode_extension",
+      "platforms": ["vscode", "macos", "windows", "linux"],
+      "source_status": "open_source",
+      "repository_url": "https://github.com/hddevteam/vscode-md-converter",
+      "license": "MIT",
+      "readiness": "ready",
+      "actions": [
+        {
+          "kind": "marketplace",
+          "platforms": ["vscode"],
+          "primary": true,
+          "label": {"zh": "从 VS Code Marketplace 安装", "en": "Install from the VS Code Marketplace"},
+          "url": "https://marketplace.visualstudio.com/items?itemName=luckyXmobile.document-md-converter"
+        },
+        {
+          "kind": "repository",
+          "platforms": ["vscode"],
+          "primary": false,
+          "label": {"zh": "查看开源代码", "en": "View open-source code"},
+          "url": "https://github.com/hddevteam/vscode-md-converter"
+        },
+        {
+          "kind": "website",
+          "primary": false,
+          "label": {"zh": "查看使用说明", "en": "Read the product guide"},
+          "url": "https://hddevteam.github.io/vscode-md-converter/"
+        }
+      ],
+      "feedback_actions": [
+        {
+          "kind": "issues",
+          "platforms": ["vscode"],
+          "label": {"zh": "在 GitHub 提交问题或建议", "en": "Share feedback on GitHub"},
+          "url": "https://github.com/hddevteam/vscode-md-converter/issues"
+        }
+      ],
+      "evidence": [
+        {"url": "https://marketplace.visualstudio.com/items?itemName=luckyXmobile.document-md-converter", "verified_at": "2026-11-30"},
+        {"url": "https://github.com/hddevteam/vscode-md-converter", "verified_at": "2026-11-30"},
+        {"url": "https://github.com/hddevteam/vscode-md-converter/blob/main/LICENSE", "verified_at": "2026-11-30"}
+      ]
+    },
+    {
+      "id": "cuemode",
+      "name": {"zh": "CueMode", "en": "CueMode"},
+      "summary": {
+        "zh": "在 VS Code 中使用提词器辅助演讲、直播和录制，可调镜像、焦点和主题。",
+        "en": "Use a VS Code teleprompter for presentations, livestreams, and recordings, with mirror, focus, and theme controls."
+      },
+      "primary_category": "writing_speaking_learning",
+      "project_form": "vscode_extension",
+      "platforms": ["vscode", "macos", "windows", "linux"],
+      "source_status": "open_source",
+      "repository_url": "https://github.com/hddevteam/cuemode",
+      "license": "MIT",
+      "readiness": "ready",
+      "actions": [
+        {
+          "kind": "marketplace",
+          "platforms": ["vscode"],
+          "primary": true,
+          "label": {"zh": "从 VS Code Marketplace 安装", "en": "Install from the VS Code Marketplace"},
+          "url": "https://marketplace.visualstudio.com/items?itemName=luckyXmobile.cuemode"
+        },
+        {
+          "kind": "repository",
+          "platforms": ["vscode"],
+          "primary": false,
+          "label": {"zh": "查看开源代码", "en": "View open-source code"},
+          "url": "https://github.com/hddevteam/cuemode"
+        },
+        {
+          "kind": "website",
+          "primary": false,
+          "label": {"zh": "查看使用说明", "en": "Read the product guide"},
+          "url": "https://hddevteam.github.io/cuemode/"
+        }
+      ],
+      "feedback_actions": [
+        {
+          "kind": "issues",
+          "platforms": ["vscode"],
+          "label": {"zh": "在 GitHub 提交问题或建议", "en": "Share feedback on GitHub"},
+          "url": "https://github.com/hddevteam/cuemode/issues"
+        }
+      ],
+      "evidence": [
+        {"url": "https://marketplace.visualstudio.com/items?itemName=luckyXmobile.cuemode", "verified_at": "2026-11-30"},
+        {"url": "https://github.com/hddevteam/cuemode", "verified_at": "2026-11-30"},
+        {"url": "https://github.com/hddevteam/cuemode/blob/main/LICENSE", "verified_at": "2026-11-30"}
+      ]
+    },
+    {
+      "id": "smart-form-filler",
+      "name": {"zh": "Smart Form Filler", "en": "Smart Form Filler"},
+      "summary": {
+        "zh": "在 Chrome 或 Edge 中使用本地或云 AI 提取网页数据并辅助填写表单；需手动安装扩展并配置模型。",
+        "en": "Use local or cloud AI to extract web data and help fill forms in Chrome or Edge; install the extension manually and configure a model."
+      },
+      "primary_category": "developer_tools",
+      "project_form": "browser_extension",
+      "platforms": ["browser", "web"],
+      "source_status": "open_source",
+      "repository_url": "https://github.com/hddevteam/smart-form-filler",
+      "license": "ISC",
+      "readiness": "setup_required",
+      "actions": [
+        {
+          "kind": "repository",
+          "platforms": ["browser"],
+          "primary": true,
+          "label": {"zh": "下载扩展并查看安装步骤", "en": "Download the extension and view setup steps"},
+          "url": "https://github.com/hddevteam/smart-form-filler/releases/latest"
+        },
+        {
+          "kind": "demo",
+          "platforms": ["web"],
+          "primary": false,
+          "label": {"zh": "查看交互演示", "en": "Explore interactive demos"},
+          "url": "https://hddevteam.github.io/smart-form-filler/#demo"
+        },
+        {
+          "kind": "repository",
+          "platforms": ["browser"],
+          "primary": false,
+          "label": {"zh": "查看开源代码", "en": "View open-source code"},
+          "url": "https://github.com/hddevteam/smart-form-filler"
+        }
+      ],
+      "feedback_actions": [
+        {
+          "kind": "issues",
+          "platforms": ["browser"],
+          "label": {"zh": "在 GitHub 提交问题或建议", "en": "Share feedback on GitHub"},
+          "url": "https://github.com/hddevteam/smart-form-filler/issues/new/choose"
+        }
+      ],
+      "evidence": [
+        {"url": "https://hddevteam.github.io/smart-form-filler/", "verified_at": "2026-11-30"},
+        {"url": "https://github.com/hddevteam/smart-form-filler/releases/latest", "verified_at": "2026-11-30"},
+        {"url": "https://github.com/hddevteam/smart-form-filler/blob/main/LICENSE", "verified_at": "2026-11-30"}
+      ]
+    },
+    {
+      "id": "azure-chatgpt-demo",
+      "name": {"zh": "Azure ChatGPT Demo", "en": "Azure ChatGPT Demo"},
+      "summary": {
+        "zh": "可自行部署的 Azure OpenAI 聊天应用示例；运行需要 Node.js、Azure 凭据，部分功能还需额外服务配置。",
+        "en": "A self-hosted Azure OpenAI chat app example; running it requires Node.js and Azure credentials, with extra setup for some features."
+      },
+      "primary_category": "ai_demos_experiments",
+      "project_form": "web_app_demo",
+      "platforms": ["web"],
+      "source_status": "open_source",
+      "repository_url": "https://github.com/hddevteam/Azure-chatGPT-demo",
+      "license": "MIT",
+      "readiness": "setup_required",
+      "actions": [
+        {
+          "kind": "repository",
+          "platforms": ["web"],
+          "primary": true,
+          "label": {"zh": "查看安装步骤并自行运行", "en": "View setup instructions and run it yourself"},
+          "url": "https://github.com/hddevteam/Azure-chatGPT-demo"
+        },
+        {
+          "kind": "website",
+          "primary": false,
+          "label": {"zh": "查看功能介绍", "en": "Explore the project overview"},
+          "url": "https://hddevteam.github.io/Azure-chatGPT-demo/"
+        }
+      ],
+      "feedback_actions": [
+        {
+          "kind": "issues",
+          "platforms": ["web"],
+          "label": {"zh": "在 GitHub 提交问题或建议", "en": "Share feedback on GitHub"},
+          "url": "https://github.com/hddevteam/Azure-chatGPT-demo/issues"
+        }
+      ],
+      "evidence": [
+        {"url": "https://hddevteam.github.io/Azure-chatGPT-demo/", "verified_at": "2026-11-30"},
+        {"url": "https://github.com/hddevteam/Azure-chatGPT-demo", "verified_at": "2026-11-30"},
+        {"url": "https://github.com/hddevteam/Azure-chatGPT-demo/blob/main/LICENSE", "verified_at": "2026-11-30"}
+      ]
+    },
+    {
+      "id": "openclaw-app-idea-lab",
+      "name": {"zh": "OpenClaw App Idea Lab", "en": "OpenClaw App Idea Lab"},
+      "summary": {
+        "zh": "实验性的 AI 研究与原型生成工具；在本机运行需要 OpenClaw 环境和 API 凭据，当前仓库未能确认正式许可证。",
+        "en": "An experimental AI research and prototype tool; local use requires OpenClaw and API credentials, and the repository license could not be verified."
+      },
+      "primary_category": "ai_demos_experiments",
+      "project_form": "web_app_demo",
+      "platforms": ["macos", "web"],
+      "source_status": "public_source_unlicensed",
+      "repository_url": "https://github.com/hddevteam/openclaw-app-idea-lab",
+      "readiness": "experimental",
+      "actions": [
+        {
+          "kind": "repository",
+          "platforms": ["macos", "web"],
+          "primary": true,
+          "label": {"zh": "查看实验项目和运行步骤", "en": "Explore the project and setup steps"},
+          "url": "https://github.com/hddevteam/openclaw-app-idea-lab"
+        },
+        {
+          "kind": "website",
+          "primary": false,
+          "label": {"zh": "查看概念演示", "en": "View the concept overview"},
+          "url": "https://hddevteam.github.io/openclaw-app-idea-lab/"
+        }
+      ],
+      "feedback_actions": [
+        {
+          "kind": "issues",
+          "platforms": ["web"],
+          "label": {"zh": "在 GitHub 提交反馈", "en": "Share feedback on GitHub"},
+          "url": "https://github.com/hddevteam/openclaw-app-idea-lab/issues"
+        }
+      ],
+      "evidence": [
+        {"url": "https://hddevteam.github.io/openclaw-app-idea-lab/", "verified_at": "2026-11-30"},
+        {"url": "https://github.com/hddevteam/openclaw-app-idea-lab", "verified_at": "2026-11-30"}
+      ]
+    }
+  ]
+}

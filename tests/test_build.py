@@ -1,0 +1,217 @@
+import copy
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+from xml.etree import ElementTree
+
+from scripts.build_site import build_site, load_catalog, render_page
+from scripts.check_site import check_site
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class SiteBuildTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.catalog = load_catalog(ROOT / "data" / "projects.json")
+
+    def test_each_record_is_in_both_static_pages(self):
+        zh_page = render_page(self.catalog, "zh-Hans")
+        en_page = render_page(self.catalog, "en")
+
+        for project in self.catalog["projects"]:
+            marker = f'data-project-id="{project["id"]}"'
+            with self.subTest(project=project["id"]):
+                self.assertIn(marker, zh_page)
+                self.assertIn(marker, en_page)
+
+    def test_generated_content_is_escaped(self):
+        catalog = copy.deepcopy(self.catalog)
+        catalog["projects"][0]["name"]["en"] = '<img src=x onerror="alert(1)">'
+        catalog["projects"][0]["summary"]["en"] = "<script>alert('unsafe')</script>"
+
+        page = render_page(catalog, "en")
+
+        self.assertIn("&lt;img src=x onerror=&quot;alert(1)&quot;&gt;", page)
+        self.assertIn("&lt;script&gt;alert(&#x27;unsafe&#x27;)&lt;/script&gt;", page)
+        self.assertNotIn('<script>alert(\'unsafe\')</script>', page)
+
+    def test_each_card_has_trial_and_feedback_actions(self):
+        page = render_page(self.catalog, "en")
+
+        for project in self.catalog["projects"]:
+            start = page.index(f'data-project-id="{project["id"]}"')
+            end = page.index("</article>", start)
+            card = page[start:end]
+            with self.subTest(project=project["id"]):
+                self.assertIn('data-primary="true"', card)
+                self.assertIn('class="feedback-link"', card)
+
+    def test_locale_pages_have_matching_hreflang(self):
+        zh_page = render_page(self.catalog, "zh-Hans")
+        en_page = render_page(self.catalog, "en")
+
+        self.assertIn('hreflang="zh-Hans" href="https://hddevteam.github.io/"', zh_page)
+        self.assertIn('hreflang="en" href="https://hddevteam.github.io/en/"', zh_page)
+        self.assertIn('hreflang="zh-Hans" href="https://hddevteam.github.io/"', en_page)
+        self.assertIn('hreflang="en" href="https://hddevteam.github.io/en/"', en_page)
+
+    def test_canonical_urls_use_the_hddevteam_root(self):
+        zh_page = render_page(self.catalog, "zh-Hans")
+        en_page = render_page(self.catalog, "en")
+
+        self.assertIn('<link rel="canonical" href="https://hddevteam.github.io/">', zh_page)
+        self.assertIn('<link rel="canonical" href="https://hddevteam.github.io/en/">', en_page)
+
+    def test_brand_and_language_navigation_stay_on_the_current_site_origin(self):
+        zh_page = render_page(self.catalog, "zh-Hans")
+        en_page = render_page(self.catalog, "en")
+
+        self.assertIn('class="site-brand" href="/"', zh_page)
+        self.assertIn('class="site-brand" href="/en/"', en_page)
+        for page in (zh_page, en_page):
+            self.assertIn('lang="zh-Hans" href="/"', page)
+            self.assertIn('lang="en" href="/en/"', page)
+        self.assertIn('<a href="/en/">English</a>', zh_page)
+        self.assertIn('<a href="/">简体中文</a>', en_page)
+
+    def test_pages_reference_a_local_favicon(self):
+        for locale in ("zh-Hans", "en"):
+            page = render_page(self.catalog, locale)
+            with self.subTest(locale=locale):
+                self.assertIn('<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">', page)
+                self.assertTrue((ROOT / "assets" / "favicon.svg").is_file())
+
+    def test_build_cli_runs_from_the_repository_root(self):
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "build_site.py")],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue((ROOT / "index.html").exists())
+
+    def test_generated_cards_expose_all_classification_dimensions(self):
+        page = render_page(self.catalog, "en")
+
+        for project in self.catalog["projects"]:
+            marker = f'data-project-id="{project["id"]}"'
+            start = page.index(marker)
+            end = page.index("</article>", start)
+            card = page[start:end]
+            with self.subTest(project=project["id"]):
+                self.assertIn(f'data-category="{project["primary_category"]}"', card)
+                self.assertIn(f'data-project-form="{project["project_form"]}"', card)
+                self.assertIn(f'data-platforms="{",".join(project["platforms"])}"', card)
+                self.assertIn(f'data-source-status="{project["source_status"]}"', card)
+                self.assertIn(f'data-readiness="{project["readiness"]}"', card)
+
+    def test_filter_controls_have_accessible_labels(self):
+        for locale in ("zh-Hans", "en"):
+            page = render_page(self.catalog, locale)
+            with self.subTest(locale=locale):
+                for control_id in ("filter-form", "filter-platform", "filter-source", "filter-readiness"):
+                    self.assertIn(f'<label for="{control_id}">', page)
+                    self.assertIn(f'<select id="{control_id}"', page)
+                self.assertIn('aria-live="polite"', page)
+                self.assertIn('type="reset"', page)
+
+    def test_filter_label_and_select_are_one_grid_item(self):
+        page = render_page(self.catalog, "en")
+
+        self.assertEqual(page.count('<div class="filter-field">'), 4)
+        for control_id in ("filter-form", "filter-platform", "filter-source", "filter-readiness"):
+            self.assertIn(f'<div class="filter-field"><label for="{control_id}">', page)
+
+    def test_filter_panel_stays_hidden_without_its_script(self):
+        for locale in ("zh-Hans", "en"):
+            with self.subTest(locale=locale):
+                self.assertIn('<div class="filter-panel" id="filter-panel" hidden>', render_page(self.catalog, locale))
+
+    def test_card_feedback_groups_are_not_repeated_navigation_landmarks(self):
+        page = render_page(self.catalog, "en")
+
+        self.assertNotIn('<nav class="feedback-actions"', page)
+        self.assertEqual(page.count('<div class="feedback-actions">'), len(self.catalog["projects"]))
+
+    def test_support_destinations_follow_the_page_locale(self):
+        zh_page = render_page(self.catalog, "zh-Hans")
+        en_page = render_page(self.catalog, "en")
+        expected = {
+            "scriptpace": ("https://scriptpace.github.io/zh-hans/support.html", "https://scriptpace.github.io/en/support.html"),
+            "displaypreset": ("https://displayset.github.io/zh-hans-support.html", "https://displayset.github.io/support.html"),
+            "smart-photo-sync": ("https://hddevteam.github.io/pentaxPhotoSync81/#contact-zh", "https://hddevteam.github.io/pentaxPhotoSync81/#contact-en"),
+        }
+
+        for project_id, (zh_url, en_url) in expected.items():
+            with self.subTest(project=project_id):
+                self.assertIn(zh_url, zh_page)
+                self.assertIn(en_url, en_page)
+
+    def test_uwp_license_uses_the_upstream_license_identifier(self):
+        project = next(item for item in self.catalog["projects"] if item["id"] == "server-monitor-uwp")
+        evidence_urls = {item["url"] for item in project["evidence"]}
+
+        self.assertEqual(project["license"], "LGPL-2.1")
+        self.assertIn("https://github.com/hddevteam/ServerMonitor-for-UWP/blob/master/LICENSE", evidence_urls)
+
+    def test_categories_have_static_sections(self):
+        page = render_page(self.catalog, "en")
+
+        for category in {project["primary_category"] for project in self.catalog["projects"]}:
+            self.assertIn(f'data-category-section="{category}"', page)
+
+    def test_sitemap_contains_only_canonical_locale_pages(self):
+        build_site(ROOT)
+        sitemap = ElementTree.parse(ROOT / "sitemap.xml")
+        namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        locations = {
+            node.text
+            for node in sitemap.findall("sm:url/sm:loc", namespace)
+        }
+
+        self.assertEqual(
+            locations,
+            {"https://hddevteam.github.io/", "https://hddevteam.github.io/en/"},
+        )
+
+    def test_robots_allows_catalog_routes(self):
+        build_site(ROOT)
+        robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+
+        self.assertIn("User-agent: *", robots)
+        self.assertIn("Allow: /", robots)
+        self.assertIn("https://hddevteam.github.io/sitemap.xml", robots)
+
+    def test_every_card_link_has_descriptive_text(self):
+        issues = check_site(ROOT)
+
+        self.assertFalse(any("empty link label" in issue.lower() for issue in issues))
+
+    def test_site_checker_accepts_the_generated_site(self):
+        self.assertEqual(check_site(ROOT), [])
+
+    def test_site_checker_rejects_an_empty_link_label(self):
+        page_path = ROOT / "en" / "index.html"
+        original = page_path.read_text(encoding="utf-8")
+        try:
+            page_path.write_text(original.replace(
+                '<a class="site-brand" href="/en/">HD Dev Team</a>',
+                '<a class="site-brand" href="/en/"></a>',
+                1,
+            ), encoding="utf-8")
+
+            issues = check_site(ROOT)
+        finally:
+            page_path.write_text(original, encoding="utf-8")
+
+        self.assertTrue(any("empty link" in issue.lower() for issue in issues))
+
+
+if __name__ == "__main__":
+    unittest.main()
