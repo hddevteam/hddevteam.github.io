@@ -8,7 +8,6 @@ def make_project(**overrides):
         "id": "sample-app",
         "name": {"zh": "示例应用", "en": "Sample App"},
         "summary": {"zh": "帮助用户完成一件事。", "en": "Helps people do one thing."},
-        "primary_category": "writing_speaking_learning",
         "project_form": "mobile_app",
         "platforms": ["ios"],
         "source_status": "not_public",

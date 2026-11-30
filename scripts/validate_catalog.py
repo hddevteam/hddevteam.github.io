@@ -30,6 +30,24 @@ PLATFORMS = {
     "browser",
     "web",
 }
+PLATFORM_GROUPS = {
+    "apple_mobile_watch": ("ios", "ipados", "watchos"),
+    "android": ("android",),
+    "macos": ("macos",),
+    "windows": ("windows",),
+    "linux": ("linux",),
+    "vscode": ("vscode",),
+    "browser": ("browser",),
+    "web": ("web",),
+}
+PLATFORM_TO_GROUP = {
+    platform: group
+    for group, platforms in PLATFORM_GROUPS.items()
+    for platform in platforms
+}
+PLATFORM_MEMBERSHIP_COUNT = sum(len(platforms) for platforms in PLATFORM_GROUPS.values())
+if set(PLATFORM_TO_GROUP) != PLATFORMS or len(PLATFORM_TO_GROUP) != PLATFORM_MEMBERSHIP_COUNT:
+    raise RuntimeError("PLATFORM_GROUPS must cover every supported platform exactly once")
 SOURCE_STATUSES = {
     "open_source",
     "public_source_unlicensed",
@@ -53,14 +71,6 @@ FEEDBACK_KINDS = {
     "marketplace_review",
     "issues",
     "discussions",
-}
-CATEGORIES = {
-    "writing_speaking_learning",
-    "productivity_assistants",
-    "family_health_care",
-    "device_photo_utilities",
-    "developer_tools",
-    "ai_demos_experiments",
 }
 STORE_PLATFORMS = {
     "app_store": {"ios", "ipados", "macos", "watchos"},
@@ -155,8 +165,6 @@ def validate_catalog(catalog: dict) -> list[str]:
         _validate_bilingual(project.get("name"), "name", errors, context)
         _validate_bilingual(project.get("summary"), "summary", errors, context)
 
-        if project.get("primary_category") not in CATEGORIES:
-            errors.append(f"{context}: unsupported primary_category {project.get('primary_category')!r}")
         if project.get("project_form") not in PROJECT_FORMS:
             errors.append(f"{context}: unsupported project_form {project.get('project_form')!r}")
 

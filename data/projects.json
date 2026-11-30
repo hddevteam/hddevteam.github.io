@@ -8,7 +8,6 @@
         "zh": "在 Mac 上进行语音跟随提词与录制，并用 iPhone 排练、Apple Watch 遥控。",
         "en": "Voice-following prompting and recording on Mac, with iPhone rehearsal and a free Apple Watch remote."
       },
-      "primary_category": "writing_speaking_learning",
       "project_form": "desktop_app",
       "platforms": ["macos", "ios", "ipados", "watchos"],
       "source_status": "not_public",
@@ -58,7 +57,6 @@
         "zh": "在 Mac 上保存并快速恢复多显示器布局。",
         "en": "Save and quickly restore multi-display arrangements on Mac."
       },
-      "primary_category": "device_photo_utilities",
       "project_form": "desktop_app",
       "platforms": ["macos"],
       "source_status": "not_public",
@@ -108,7 +106,6 @@
         "zh": "拍摄生活场景，把照片中的事物变成多语词卡和场景短文。",
         "en": "Turn everyday photos into multilingual vocabulary cards and short, contextual stories."
       },
-      "primary_category": "writing_speaking_learning",
       "project_form": "mobile_app",
       "platforms": ["ios", "ipados"],
       "source_status": "not_public",
@@ -153,7 +150,6 @@
         "zh": "使用设备端模型，在弱网或离线场景提供问答、翻译等辅助。",
         "en": "Use on-device models for questions, translation, and other help when the network is weak or unavailable."
       },
-      "primary_category": "productivity_assistants",
       "project_form": "mobile_app",
       "platforms": ["ios", "ipados", "android"],
       "source_status": "not_public",
@@ -212,7 +208,6 @@
         "zh": "随手记录灵感，再按自己的节奏整理和发展；可选用设备端 AI 获取创作方向。",
         "en": "Capture ideas as they come, then organize and develop them with optional on-device AI guidance."
       },
-      "primary_category": "writing_speaking_learning",
       "project_form": "mobile_app",
       "platforms": ["ios", "ipados"],
       "source_status": "not_public",
@@ -257,7 +252,6 @@
         "zh": "用 Apple Watch 记录会议或课堂内容，离线转写并整理要点与后续行动。",
         "en": "Record meetings or classes from Apple Watch, transcribe offline, and organize notes and follow-up actions."
       },
-      "primary_category": "device_photo_utilities",
       "project_form": "mobile_app",
       "platforms": ["ios", "ipados", "watchos"],
       "source_status": "not_public",
@@ -302,7 +296,6 @@
         "zh": "记录喂养、睡眠、生长与日常护理，帮助家庭追踪婴儿成长。",
         "en": "Track feeding, sleep, growth, and everyday care to follow a baby's milestones."
       },
-      "primary_category": "family_health_care",
       "project_form": "mobile_app",
       "platforms": ["ios", "ipados", "android"],
       "source_status": "not_public",
@@ -370,7 +363,6 @@
         "zh": "为全家记录健康信息和家庭健康日记。",
         "en": "Keep a private health journal and track health details for the whole family."
       },
-      "primary_category": "family_health_care",
       "project_form": "mobile_app",
       "platforms": ["ios", "ipados"],
       "source_status": "not_public",
@@ -410,7 +402,6 @@
         "zh": "为 Pentax/Ricoh 相机传输照片，并使用手机查看相机内容或进行远程控制。",
         "en": "Transfer photos from Pentax/Ricoh cameras and use a phone to browse or remotely control the camera."
       },
-      "primary_category": "device_photo_utilities",
       "project_form": "mobile_app",
       "platforms": ["ios", "ipados", "android"],
       "source_status": "not_public",
@@ -474,7 +465,6 @@
         "zh": "通过提示式日记记录并整理家庭故事与个人回忆。",
         "en": "Capture and organize family stories and personal memories through guided journaling."
       },
-      "primary_category": "writing_speaking_learning",
       "project_form": "mobile_app",
       "platforms": ["ios", "ipados"],
       "source_status": "not_public",
@@ -519,7 +509,6 @@
         "zh": "创建多个计时器、使用秒表或闹钟，并查看计时历史。",
         "en": "Create multiple timers, use a stopwatch or alarm, and review timer history."
       },
-      "primary_category": "device_photo_utilities",
       "project_form": "mobile_app",
       "platforms": ["android"],
       "source_status": "not_public",
@@ -566,7 +555,6 @@
         "zh": "把 Android 手机或平板变成网络监控工具，查看网站和服务器状态及图表。",
         "en": "Turn an Android phone or tablet into a network monitor for website and server status and charts."
       },
-      "primary_category": "device_photo_utilities",
       "project_form": "mobile_app",
       "platforms": ["android"],
       "source_status": "not_public",
@@ -613,7 +601,6 @@
         "zh": "把词汇表制作成填字或填空练习，调整版式并导出 PDF 打印。",
         "en": "Turn word lists into crossword or fill-in worksheets, adjust the layout, and export print-ready PDFs."
       },
-      "primary_category": "writing_speaking_learning",
       "project_form": "mobile_app",
       "platforms": ["android"],
       "source_status": "not_public",
@@ -646,7 +633,6 @@
         "zh": "Windows UWP 网络监控应用旧版源码，支持网站及常见服务器协议；需要使用 Visual Studio 从源码构建。",
         "en": "Legacy Windows UWP source for monitoring websites and common server protocols; build it with Visual Studio."
       },
-      "primary_category": "device_photo_utilities",
       "project_form": "desktop_app",
       "platforms": ["windows"],
       "source_status": "open_source",
@@ -683,7 +669,6 @@
         "zh": "在 VS Code 把文本转换为语音；可配置 Azure Speech 或本地语音引擎，安装后需配置语音服务。",
         "en": "Convert text to speech in VS Code with Azure Speech or local engines; configure a speech provider after installation."
       },
-      "primary_category": "developer_tools",
       "project_form": "vscode_extension",
       "platforms": ["vscode", "macos", "windows", "linux"],
       "source_status": "open_source",
@@ -733,7 +718,6 @@
         "zh": "在 VS Code 中转换 Word、Excel、PDF 和 PowerPoint 文档；部分 PDF 图片功能需要 Poppler。",
         "en": "Convert Word, Excel, PDF, and PowerPoint documents in VS Code; some PDF image features require Poppler."
       },
-      "primary_category": "developer_tools",
       "project_form": "vscode_extension",
       "platforms": ["vscode", "macos", "windows", "linux"],
       "source_status": "open_source",
@@ -783,7 +767,6 @@
         "zh": "在 VS Code 中使用提词器辅助演讲、直播和录制，可调镜像、焦点和主题。",
         "en": "Use a VS Code teleprompter for presentations, livestreams, and recordings, with mirror, focus, and theme controls."
       },
-      "primary_category": "writing_speaking_learning",
       "project_form": "vscode_extension",
       "platforms": ["vscode", "macos", "windows", "linux"],
       "source_status": "open_source",
@@ -833,7 +816,6 @@
         "zh": "在 Chrome 或 Edge 中使用本地或云 AI 提取网页数据并辅助填写表单；需手动安装扩展并配置模型。",
         "en": "Use local or cloud AI to extract web data and help fill forms in Chrome or Edge; install the extension manually and configure a model."
       },
-      "primary_category": "developer_tools",
       "project_form": "browser_extension",
       "platforms": ["browser", "web"],
       "source_status": "open_source",
@@ -884,7 +866,6 @@
         "zh": "可自行部署的 Azure OpenAI 聊天应用示例；运行需要 Node.js、Azure 凭据，部分功能还需额外服务配置。",
         "en": "A self-hosted Azure OpenAI chat app example; running it requires Node.js and Azure credentials, with extra setup for some features."
       },
-      "primary_category": "ai_demos_experiments",
       "project_form": "web_app_demo",
       "platforms": ["web"],
       "source_status": "open_source",
@@ -927,7 +908,6 @@
         "zh": "实验性的 AI 研究与原型生成工具；在本机运行需要 OpenClaw 环境和 API 凭据，当前仓库未能确认正式许可证。",
         "en": "An experimental AI research and prototype tool; local use requires OpenClaw and API credentials, and the repository license could not be verified."
       },
-      "primary_category": "ai_demos_experiments",
       "project_form": "web_app_demo",
       "platforms": ["macos", "web"],
       "source_status": "public_source_unlicensed",

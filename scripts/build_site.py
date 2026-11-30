@@ -8,9 +8,9 @@ import sys
 from pathlib import Path
 
 try:
-    from .validate_catalog import validate_catalog
+    from .validate_catalog import PLATFORM_GROUPS, PLATFORM_TO_GROUP, validate_catalog
 except ImportError:
-    from validate_catalog import validate_catalog
+    from validate_catalog import PLATFORM_GROUPS, PLATFORM_TO_GROUP, validate_catalog
 
 
 SITE_ROOT = "https://hddevteam.github.io"
@@ -19,17 +19,17 @@ TEMPLATE_PATH = Path(__file__).resolve().parents[1] / "templates" / "page.html"
 COPY = {
     "zh-Hans": {
         "lang": "zh-Hans",
-        "title": "HD Dev Team｜产品与开源项目",
-        "description": "按用途浏览独立开发的应用、开源项目和扩展，了解支持平台、试用方式和反馈入口。",
+        "title": "HD Dev Team｜按平台浏览应用与项目",
+        "description": "按 iPhone、Android、Mac、VS Code 等平台浏览独立开发的应用、开源项目和扩展，了解试用和反馈方式。",
         "skip_link": "跳到主要内容",
         "language_nav_label": "语言",
-        "hero_kicker": "应用 · 开源工具 · 扩展",
+        "hero_kicker": "iPhone · Android · Mac · 扩展",
         "hero_heading": "发现一个值得试用的产品",
-        "hero_summary": "浏览个人开发的应用与项目，按使用场景和平台找到适合自己的工具，试用后也可以直接反馈。",
+        "hero_summary": "按你使用的设备和工具平台查找产品；每个项目都会列出支持的平台、试用方式和反馈入口。",
         "browse_label": "浏览全部产品与项目",
         "catalog_kicker": "产品目录",
         "catalog_heading": "应用与项目",
-        "catalog_summary": "每张卡片都会说明产品类型、支持平台、源码状态，以及实际的试用和反馈入口。需要配置或自行部署的项目会明确标注。",
+        "catalog_summary": "产品按支持的平台分组；跨平台产品会在对应分组中出现。每张卡片列出产品类型、支持平台、可查看的源码信息，以及实际的试用和反馈入口。需要配置或自行部署的项目会明确标注。",
         "form_label": "类型",
         "platform_label": "平台",
         "source_label": "源码",
@@ -38,19 +38,21 @@ COPY = {
         "feedback_label": "反馈",
         "filter_panel_heading": "按平台和项目类型筛选",
         "filter_form_label": "项目类型",
-        "filter_platform_label": "平台",
+        "filter_platform_label": "平台分组",
         "filter_source_label": "源码状态",
         "filter_readiness_label": "试用状态",
         "filter_all_label": "全部",
         "filter_reset_label": "清除筛选",
         "filter_results_template": "显示 {visible} / {total} 个项目",
-        "category_labels": {
-            "writing_speaking_learning": "写作、表达与学习",
-            "productivity_assistants": "效率与个人助理",
-            "family_health_care": "家庭健康与照护",
-            "device_photo_utilities": "设备与照片工具",
-            "developer_tools": "开发者工具",
-            "ai_demos_experiments": "AI 项目与实验",
+        "platform_group_labels": {
+            "apple_mobile_watch": "iPhone、iPad 与 Apple Watch",
+            "android": "Android",
+            "macos": "macOS",
+            "windows": "Windows",
+            "linux": "Linux",
+            "vscode": "VS Code",
+            "browser": "Chrome / Edge",
+            "web": "Web",
         },
         "form_labels": {
             "mobile_app": "移动应用",
@@ -93,17 +95,17 @@ COPY = {
     },
     "en": {
         "lang": "en",
-        "title": "HD Dev Team | Apps and Open-Source Projects",
-        "description": "Browse independently built apps, open-source projects, and extensions by task and platform, with direct try and feedback links.",
+        "title": "HD Dev Team | Apps and Projects by Platform",
+        "description": "Browse independently built apps, open-source projects, and extensions by iPhone, Android, Mac, VS Code, and other platforms, with direct try and feedback links.",
         "skip_link": "Skip to main content",
         "language_nav_label": "Language",
-        "hero_kicker": "Apps · Open-source tools · Extensions",
+        "hero_kicker": "iPhone · Android · Mac · Extensions",
         "hero_heading": "Find a product you would like to try",
-        "hero_summary": "Explore independently built apps and projects, find a useful tool by task and platform, then share feedback after trying it.",
+        "hero_summary": "Find products by the device or tool platform you use; each project lists its supported platforms, trial options, and feedback links.",
         "browse_label": "Browse all products and projects",
         "catalog_kicker": "Product directory",
         "catalog_heading": "Apps and projects",
-        "catalog_summary": "Each card shows the project type, supported platforms, source status, and real try and feedback destinations. Projects that need setup or self-hosting are labeled.",
+        "catalog_summary": "Products are grouped by supported platform, and cross-platform products appear in each matching group. Cards show the project type, supported platforms, available source information, and direct try and feedback links. Projects that need setup or self-hosting are labeled.",
         "form_label": "Type",
         "platform_label": "Platform",
         "source_label": "Source",
@@ -112,19 +114,21 @@ COPY = {
         "feedback_label": "Feedback",
         "filter_panel_heading": "Filter by type and platform",
         "filter_form_label": "Project type",
-        "filter_platform_label": "Platform",
+        "filter_platform_label": "Platform group",
         "filter_source_label": "Source status",
         "filter_readiness_label": "Try status",
         "filter_all_label": "All",
         "filter_reset_label": "Clear filters",
         "filter_results_template": "Showing {visible} of {total} projects",
-        "category_labels": {
-            "writing_speaking_learning": "Writing, speaking & learning",
-            "productivity_assistants": "Productivity & personal assistants",
-            "family_health_care": "Family health & care",
-            "device_photo_utilities": "Device & photo utilities",
-            "developer_tools": "Developer tools",
-            "ai_demos_experiments": "AI projects & experiments",
+        "platform_group_labels": {
+            "apple_mobile_watch": "iPhone, iPad & Apple Watch",
+            "android": "Android",
+            "macos": "macOS",
+            "windows": "Windows",
+            "linux": "Linux",
+            "vscode": "VS Code",
+            "browser": "Chrome / Edge",
+            "web": "Web",
         },
         "form_labels": {
             "mobile_app": "Mobile app",
@@ -199,7 +203,7 @@ def _source_label(project: dict, copy: dict) -> str:
     return _escape(copy["source_status_labels"][source_status])
 
 
-def _render_project(project: dict, locale: str, copy: dict) -> str:
+def _render_project(project: dict, locale: str, copy: dict, platform_group: str) -> str:
     form = _escape(copy["form_labels"][project["project_form"]])
     platforms = "".join(
         f'<span class="chip">{_escape(copy["platform_labels"][platform])}</span>'
@@ -222,9 +226,9 @@ def _render_project(project: dict, locale: str, copy: dict) -> str:
     actions = "".join(_render_action(action, locale) for action in project["actions"])
     feedback = "".join(_render_action(action, locale, feedback=True) for action in project["feedback_actions"])
     return (
-        f'<article class="product-card" id="project-{_escape(project["id"])}" '
+        f'<article class="product-card" id="project-{_escape(project["id"])}-{_escape(platform_group)}" '
         f'data-project-id="{_escape(project["id"])}" '
-        f'data-category="{_escape(project["primary_category"])}" '
+        f'data-platform-group="{_escape(platform_group)}" '
         f'data-project-form="{_escape(project["project_form"])}" '
         f'data-platforms="{_escape(",".join(project["platforms"]))}" '
         f'data-source-status="{_escape(project["source_status"])}" '
@@ -252,17 +256,8 @@ FORM_ORDER = [
     "web_app_demo",
     "library_or_tool",
 ]
-PLATFORM_ORDER = ["ios", "ipados", "watchos", "android", "macos", "windows", "linux", "vscode", "browser", "web"]
 SOURCE_ORDER = ["open_source", "public_source_unlicensed", "not_applicable"]
 READINESS_ORDER = ["ready", "setup_required", "experimental"]
-CATEGORY_ORDER = [
-    "writing_speaking_learning",
-    "productivity_assistants",
-    "family_health_care",
-    "device_photo_utilities",
-    "developer_tools",
-    "ai_demos_experiments",
-]
 
 
 def _render_select(control_id: str, label: str, options: list[tuple[str, str]], copy: dict) -> str:
@@ -283,12 +278,18 @@ def _render_select(control_id: str, label: str, options: list[tuple[str, str]], 
 def _render_filter_panel(catalog: dict, copy: dict) -> str:
     projects = catalog["projects"]
     used_forms = {project["project_form"] for project in projects}
-    used_platforms = {platform for project in projects for platform in project["platforms"]}
+    used_platform_groups = {
+        PLATFORM_TO_GROUP[platform]
+        for project in projects
+        for platform in project["platforms"]
+    }
     form_options = [
         (value, copy["form_labels"][value]) for value in FORM_ORDER if value in used_forms
     ]
     platform_options = [
-        (value, copy["platform_labels"][value]) for value in PLATFORM_ORDER if value in used_platforms
+        (group, copy["platform_group_labels"][group])
+        for group in PLATFORM_GROUPS
+        if group in used_platform_groups
     ]
     source_options = [(value, copy["source_filter_labels"][value]) for value in SOURCE_ORDER]
     readiness_options = [(value, copy["readiness_labels"][value]) for value in READINESS_ORDER]
@@ -309,21 +310,24 @@ def _render_filter_panel(catalog: dict, copy: dict) -> str:
     )
 
 
-def _render_category_groups(catalog: dict, locale: str, copy: dict) -> str:
-    projects_by_category: dict[str, list[dict]] = {category: [] for category in CATEGORY_ORDER}
-    for project in catalog["projects"]:
-        projects_by_category[project["primary_category"]].append(project)
+def _render_platform_groups(catalog: dict, locale: str, copy: dict) -> str:
     sections: list[str] = []
-    for category in CATEGORY_ORDER:
-        projects = projects_by_category[category]
+    for group, platforms in PLATFORM_GROUPS.items():
+        projects = [
+            project for project in catalog["projects"]
+            if set(project["platforms"]).intersection(platforms)
+        ]
         if not projects:
             continue
-        category_id = f"category-{category}"
-        cards = "\n".join(_render_project(project, locale, copy) for project in projects)
+        section_id = f"platform-{group}"
+        cards = "\n".join(
+            _render_project(project, locale, copy, group)
+            for project in projects
+        )
         sections.append(
-            f'<section class="category-section" id="{_escape(category_id)}" '
-            f'data-category-section="{_escape(category)}" aria-labelledby="{_escape(category_id)}-title">'
-            f'<h3 id="{_escape(category_id)}-title">{_escape(copy["category_labels"][category])}</h3>'
+            f'<section class="platform-section" id="{_escape(section_id)}" '
+            f'data-platform-section="{_escape(group)}" aria-labelledby="{_escape(section_id)}-title">'
+            f'<h3 id="{_escape(section_id)}-title">{_escape(copy["platform_group_labels"][group])}</h3>'
             f'<div class="product-grid">{cards}</div>'
             '</section>'
         )
@@ -356,7 +360,7 @@ def render_page(catalog: dict, locale: str) -> str:
         '<a lang="en" href="/en/">English</a>'
     )
     filter_panel = _render_filter_panel(catalog, copy)
-    category_groups = _render_category_groups(catalog, locale, copy)
+    platform_groups = _render_platform_groups(catalog, locale, copy)
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
     replacements = {
         "lang": copy["lang"],
@@ -375,13 +379,13 @@ def render_page(catalog: dict, locale: str) -> str:
         "catalog_heading": copy["catalog_heading"],
         "catalog_summary": copy["catalog_summary"],
         "filter_panel": filter_panel,
-        "category_groups": category_groups,
+        "platform_groups": platform_groups,
         "other_locale_url": copy["other_locale_url"],
         "other_locale_label": other_locale_label,
         "footer_copy": copy["footer_copy"],
     }
     for key, value in replacements.items():
-        escaped_value = value if key in {"language_links", "filter_panel", "category_groups"} else _escape(value)
+        escaped_value = value if key in {"language_links", "filter_panel", "platform_groups"} else _escape(value)
         template = template.replace("{{" + key + "}}", escaped_value)
     return template
 

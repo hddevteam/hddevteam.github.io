@@ -1,4 +1,5 @@
 import copy
+import re
 import subprocess
 import sys
 import unittest
@@ -7,6 +8,7 @@ from xml.etree import ElementTree
 
 from scripts.build_site import build_site, load_catalog, render_page
 from scripts.check_site import check_site
+from scripts.validate_catalog import PLATFORM_TO_GROUP
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -96,20 +98,28 @@ class SiteBuildTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue((ROOT / "index.html").exists())
 
-    def test_generated_cards_expose_all_classification_dimensions(self):
+    def test_generated_cards_are_grouped_by_every_supported_platform(self):
         page = render_page(self.catalog, "en")
 
         for project in self.catalog["projects"]:
-            marker = f'data-project-id="{project["id"]}"'
-            start = page.index(marker)
-            end = page.index("</article>", start)
-            card = page[start:end]
+            expected_groups = {PLATFORM_TO_GROUP[platform] for platform in project["platforms"]}
+            project_cards = re.findall(
+                rf'<article class="product-card"[^>]*data-project-id="{re.escape(project["id"])}"[^>]*>',
+                page,
+            )
             with self.subTest(project=project["id"]):
-                self.assertIn(f'data-category="{project["primary_category"]}"', card)
-                self.assertIn(f'data-project-form="{project["project_form"]}"', card)
-                self.assertIn(f'data-platforms="{",".join(project["platforms"])}"', card)
-                self.assertIn(f'data-source-status="{project["source_status"]}"', card)
-                self.assertIn(f'data-readiness="{project["readiness"]}"', card)
+                actual_groups = {
+                    re.search(r'data-platform-group="([^"]+)"', card).group(1)
+                    for card in project_cards
+                }
+                self.assertEqual(actual_groups, expected_groups)
+                self.assertTrue(all(f'data-project-form="{project["project_form"]}"' in card for card in project_cards))
+                self.assertTrue(all(f'data-platforms="{",".join(project["platforms"])}"' in card for card in project_cards))
+                self.assertTrue(all(f'data-source-status="{project["source_status"]}"' in card for card in project_cards))
+                self.assertTrue(all(f'data-readiness="{project["readiness"]}"' in card for card in project_cards))
+
+        card_ids = re.findall(r'<article class="product-card" id="([^"]+)"', page)
+        self.assertEqual(len(card_ids), len(set(card_ids)))
 
     def test_filter_controls_have_accessible_labels(self):
         for locale in ("zh-Hans", "en"):
@@ -135,9 +145,13 @@ class SiteBuildTests(unittest.TestCase):
 
     def test_card_feedback_groups_are_not_repeated_navigation_landmarks(self):
         page = render_page(self.catalog, "en")
+        expected_placements = sum(
+            len({PLATFORM_TO_GROUP[platform] for platform in project["platforms"]})
+            for project in self.catalog["projects"]
+        )
 
         self.assertNotIn('<nav class="feedback-actions"', page)
-        self.assertEqual(page.count('<div class="feedback-actions">'), len(self.catalog["projects"]))
+        self.assertEqual(page.count('<div class="feedback-actions">'), expected_placements)
 
     def test_support_destinations_follow_the_page_locale(self):
         zh_page = render_page(self.catalog, "zh-Hans")
@@ -160,11 +174,16 @@ class SiteBuildTests(unittest.TestCase):
         self.assertEqual(project["license"], "LGPL-2.1")
         self.assertIn("https://github.com/hddevteam/ServerMonitor-for-UWP/blob/master/LICENSE", evidence_urls)
 
-    def test_categories_have_static_sections(self):
+    def test_platform_groups_have_static_sections(self):
         page = render_page(self.catalog, "en")
 
-        for category in {project["primary_category"] for project in self.catalog["projects"]}:
-            self.assertIn(f'data-category-section="{category}"', page)
+        used_groups = {
+            PLATFORM_TO_GROUP[platform]
+            for project in self.catalog["projects"]
+            for platform in project["platforms"]
+        }
+        for group in used_groups:
+            self.assertIn(f'data-platform-section="{group}"', page)
 
     def test_sitemap_contains_only_canonical_locale_pages(self):
         build_site(ROOT)

@@ -10,8 +10,10 @@ from xml.etree import ElementTree
 
 try:
     from .build_site import SITE_ROOT, load_catalog
+    from .validate_catalog import PLATFORM_TO_GROUP
 except ImportError:
     from build_site import SITE_ROOT, load_catalog
+    from validate_catalog import PLATFORM_TO_GROUP
 
 
 LOCALES = {
@@ -30,7 +32,7 @@ class _PageParser(HTMLParser):
         self.canonical = ""
         self.alternates: dict[str, str] = {}
         self.ids: list[str] = []
-        self.project_ids: list[str] = []
+        self.project_cards: list[tuple[str, str, str]] = []
         self.references: list[str] = []
         self.anchor_labels: list[str] = []
         self._inside_title = False
@@ -49,7 +51,11 @@ class _PageParser(HTMLParser):
         if values.get("id"):
             self.ids.append(values["id"])
         if tag == "article" and values.get("data-project-id"):
-            self.project_ids.append(values["data-project-id"])
+            self.project_cards.append((
+                values.get("id", ""),
+                values["data-project-id"],
+                values.get("data-platform-group", ""),
+            ))
         if tag == "meta" and values.get("name") == "description":
             self.description = values.get("content", "")
         if tag == "link":
@@ -137,6 +143,11 @@ def check_site(root: Path) -> list[str]:
     except (OSError, ValueError) as error:
         return [str(error)]
     expected_ids = {project["id"] for project in catalog["projects"]}
+    expected_groups = {
+        project["id"]: {PLATFORM_TO_GROUP[platform] for platform in project["platforms"]}
+        for project in catalog["projects"]
+    }
+    expected_card_count = sum(len(groups) for groups in expected_groups.values())
     expected_routes = {canonical for _, canonical in LOCALES.values()}
 
     for locale, (relative_path, canonical) in LOCALES.items():
@@ -166,12 +177,16 @@ def check_site(root: Path) -> list[str]:
 
         if len(parser.ids) != len(set(parser.ids)):
             errors.append(f"{locale}: duplicate HTML id found")
-        if len(parser.project_ids) != len(set(parser.project_ids)):
-            errors.append(f"{locale}: duplicate project card id found")
-        if set(parser.project_ids) != expected_ids:
-            errors.append(f"{locale}: card ids do not match the catalog")
-        if len(parser.project_ids) != len(catalog["projects"]):
-            errors.append(f"{locale}: card count does not match the catalog")
+        placement_keys = [(project_id, group) for _, project_id, group in parser.project_cards]
+        if len(placement_keys) != len(set(placement_keys)):
+            errors.append(f"{locale}: duplicate product platform placement found")
+        actual_groups: dict[str, set[str]] = {}
+        for _, project_id, group in parser.project_cards:
+            actual_groups.setdefault(project_id, set()).add(group)
+        if actual_groups != expected_groups:
+            errors.append(f"{locale}: product platform placements do not match the catalog")
+        if len(parser.project_cards) != expected_card_count:
+            errors.append(f"{locale}: platform card count does not match the catalog")
         for label in parser.anchor_labels:
             if not label.strip():
                 errors.append(f"{locale}: empty link label found")
@@ -214,7 +229,16 @@ def main() -> int:
             print(f"ERROR: {error}")
         print(f"Site check failed: {len(errors)} issue(s)")
         return 1
-    print(f"Site check passed: {len(LOCALES)} locales, {len(load_catalog(root / 'data' / 'projects.json')['projects'])} project cards")
+    catalog = load_catalog(root / "data" / "projects.json")
+    product_count = len(catalog["projects"])
+    placement_count = sum(
+        len({PLATFORM_TO_GROUP[platform] for platform in project["platforms"]})
+        for project in catalog["projects"]
+    )
+    print(
+        f"Site check passed: {len(LOCALES)} locales, {product_count} products "
+        f"across {placement_count} platform card placements"
+    )
     return 0
 
 

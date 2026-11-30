@@ -5,7 +5,8 @@
   if (!panel || !form || !results) return;
 
   const cards = Array.from(document.querySelectorAll(".product-card"));
-  const sections = Array.from(document.querySelectorAll("[data-category-section]"));
+  const sections = Array.from(document.querySelectorAll("[data-platform-section]"));
+  const totalProjectIds = new Set(cards.map((card) => card.dataset.projectId));
   const controls = {
     form: document.getElementById("filter-form"),
     platform: document.getElementById("filter-platform"),
@@ -17,17 +18,16 @@
     const selected = Object.fromEntries(
       Object.entries(controls).map(([key, control]) => [key, control ? control.value : ""]),
     );
-    let visibleCount = 0;
+    const visibleProjectIds = new Set();
 
     cards.forEach((card) => {
-      const platforms = (card.dataset.platforms || "").split(",");
       const visible =
         (!selected.form || card.dataset.projectForm === selected.form) &&
-        (!selected.platform || platforms.includes(selected.platform)) &&
+        (!selected.platform || card.dataset.platformGroup === selected.platform) &&
         (!selected.source || card.dataset.sourceStatus === selected.source) &&
         (!selected.readiness || card.dataset.readiness === selected.readiness);
       card.hidden = !visible;
-      if (visible) visibleCount += 1;
+      if (visible) visibleProjectIds.add(card.dataset.projectId);
     });
 
     sections.forEach((section) => {
@@ -36,8 +36,8 @@
 
     const template = results.dataset.template || "{visible} / {total}";
     results.textContent = template
-      .replace("{visible}", String(visibleCount))
-      .replace("{total}", String(cards.length));
+      .replace("{visible}", String(visibleProjectIds.size))
+      .replace("{total}", String(totalProjectIds.size));
   };
 
   panel.hidden = false;
