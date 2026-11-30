@@ -77,7 +77,7 @@
     ].slice(0, limit);
 
     const hubHref = `${HUB}${isZh ? "/" : "/en/"}`;
-    const heading = isZh ? "由 HD Dev Team 打造 · 猜你也会用得上" : "More tools from HD Dev Team";
+    const heading = isZh ? "由 HDDevTeam 打造 · 猜你也会用得上" : "More tools from HDDevTeam";
     const allLabel = isZh ? "浏览我们的全部工具 →" : "See all our apps & tools →";
     host.setAttribute("aria-label", heading);
 

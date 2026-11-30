@@ -216,6 +216,22 @@ class CatalogValidationTests(unittest.TestCase):
         self.assertTrue(any("archived" in error.lower() for error in self.errors_for(conflict)))
         self.assertTrue(any("related_product" in error.lower() for error in self.errors_for(missing_related)))
 
+    def test_rejects_blank_review_author(self):
+        project = make_project(reviews=[{
+            "platforms": ["ios"],
+            "author": "   ",
+            "source_label": "App Store",
+            "source_url": "https://apps.apple.com/app/sample-app/id1234567890",
+            "rating": 5,
+            "published_at": "2026-11-30",
+            "language": "en",
+            "quote": "Great little app.",
+        }])
+
+        errors = self.errors_for(project)
+
+        self.assertTrue(any("author" in error.lower() for error in errors))
+
 
 if __name__ == "__main__":
     unittest.main()

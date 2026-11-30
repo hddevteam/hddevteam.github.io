@@ -296,7 +296,7 @@ class SiteBuildTests(unittest.TestCase):
         original = page_path.read_text(encoding="utf-8")
         try:
             page_path.write_text(original.replace(
-                '<a class="site-brand" href="/en/">HD Dev Team</a>',
+                '<a class="site-brand" href="/en/">HDDevTeam</a>',
                 '<a class="site-brand" href="/en/"></a>',
                 1,
             ), encoding="utf-8")
@@ -306,6 +306,21 @@ class SiteBuildTests(unittest.TestCase):
             page_path.write_text(original, encoding="utf-8")
 
         self.assertTrue(any("empty link" in issue.lower() for issue in issues))
+
+    def test_brand_displays_as_hddevteam_and_reviews_highlight_quotes_with_author(self):
+        build_site(ROOT)
+        for locale in ("zh-Hans", "en"):
+            page = render_page(self.catalog, locale)
+            with self.subTest(locale=locale):
+                self.assertIn("HDDevTeam", page)
+                self.assertNotIn("HD Dev Team", page)
+                self.assertNotIn("真实用户好评", page)
+                self.assertNotIn("What users love", page)
+                self.assertIn('<span class="product-review__author">回忆vvk</span>', page)
+                self.assertIn("<blockquote><p>“", page)
+        widget_source = (ROOT / "assets" / "js" / "cross-promo.js").read_text(encoding="utf-8")
+        self.assertIn("HDDevTeam", widget_source)
+        self.assertNotIn("HD Dev Team", widget_source)
 
 
 if __name__ == "__main__":

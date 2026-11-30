@@ -64,6 +64,7 @@
       "reviews": [
         {
           "platforms": ["macos", "ios", "ipados", "watchos"],
+          "author": "回忆vvk",
           "source_label": "App Store (iOS)",
           "source_url": "https://apps.apple.com/cn/app/scriptpace-voice-prompter/id6805241939?platform=iphone&see-all=reviews",
           "rating": 5,
@@ -136,6 +137,7 @@
       "reviews": [
         {
           "platforms": ["macos"],
+          "author": "vovxvov",
           "source_label": "App Store",
           "source_url": "https://itunes.apple.com/us/review?id=6804091344&type=Purple%20Software",
           "rating": 5,
@@ -203,6 +205,7 @@
       "reviews": [
         {
           "platforms": ["ios", "ipados"],
+          "author": "starodyssey",
           "source_label": "App Store",
           "source_url": "https://itunes.apple.com/us/review?id=6818102711&type=Purple%20Software",
           "rating": 5,
@@ -281,6 +284,7 @@
       "reviews": [
         {
           "platforms": ["ios", "ipados"],
+          "author": "vovxvov",
           "source_label": "App Store",
           "source_url": "https://itunes.apple.com/us/review?id=6776050238&type=Purple%20Software",
           "rating": 5,
@@ -354,6 +358,7 @@
       "reviews": [
         {
           "platforms": ["ios", "ipados"],
+          "author": "vovxvov",
           "source_label": "App Store",
           "source_url": "https://itunes.apple.com/us/review?id=6772732983&type=Purple%20Software",
           "rating": 5,
@@ -421,6 +426,7 @@
       "reviews": [
         {
           "platforms": ["ios", "ipados", "watchos"],
+          "author": "justnitpiking",
           "source_label": "App Store",
           "source_url": "https://itunes.apple.com/us/review?id=6762519498&type=Purple%20Software",
           "rating": 5,
@@ -521,6 +527,7 @@
       "reviews": [
         {
           "platforms": ["ios", "ipados"],
+          "author": "Jessiey12",
           "source_label": "App Store",
           "source_url": "https://itunes.apple.com/us/review?id=589372727&type=Purple%20Software",
           "rating": 5,
@@ -530,6 +537,7 @@
         },
         {
           "platforms": ["android"],
+          "author": "Lori S",
           "source_label": "Google Play",
           "source_url": "https://play.google.com/store/apps/details?hl=en_US&id=com.luckyxmobile.babycare",
           "rating": 5,
@@ -663,6 +671,7 @@
       "reviews": [
         {
           "platforms": ["ios", "ipados"],
+          "author": "jlevinger",
           "source_label": "App Store",
           "source_url": "https://itunes.apple.com/us/review?id=1260957200&type=Purple%20Software",
           "rating": 5,
@@ -791,6 +800,7 @@
       "reviews": [
         {
           "platforms": ["android"],
+          "author": "Gianpiero P",
           "source_label": "Google Play Pro",
           "source_url": "https://play.google.com/store/apps/details?hl=en_US&id=com.luckyxmobile.timers4meplus",
           "rating": 4,
@@ -859,6 +869,7 @@
       "reviews": [
         {
           "platforms": ["android"],
+          "author": "Thomas Sullivan",
           "source_label": "Google Play",
           "source_url": "https://play.google.com/store/apps/details?hl=en_US&id=com.luckyxmobile.servermonitor",
           "published_at": "2021-01-06",

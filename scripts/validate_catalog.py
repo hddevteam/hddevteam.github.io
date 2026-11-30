@@ -338,6 +338,10 @@ def validate_catalog(catalog: dict) -> list[str]:
                     errors.append(f"{review_context}: platforms must not contain duplicates")
             if not isinstance(review.get("source_label"), str) or not review["source_label"].strip():
                 errors.append(f"{review_context}: source_label is required")
+            if review.get("author") is not None and (
+                not isinstance(review.get("author"), str) or not review["author"].strip()
+            ):
+                errors.append(f"{review_context}: author must be a non-empty string")
             if not _is_https_url(review.get("source_url")):
                 errors.append(f"{review_context}: source_url must use HTTPS")
             if not isinstance(review.get("quote"), str) or not review["quote"].strip():

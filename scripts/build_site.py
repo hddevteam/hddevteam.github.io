@@ -20,7 +20,7 @@ COPY = {
     "zh-Hans": {
         "lang": "zh-Hans",
         "og_locale": "zh_CN",
-        "title": "HD Dev Team｜让创作、日常记录与效率更顺手的应用与工具",
+        "title": "HDDevTeam｜让创作、日常记录与效率更顺手的应用与工具",
         "description": "探索我们为 iPhone、Android、Mac、Apple Watch、VS Code 与浏览器打造的实用 App 与效率工具——专注解决创作录制、家庭记录与日常办公中的真实痛点。",
         "skip_link": "跳到主要内容",
         "language_nav_label": "语言",
@@ -46,7 +46,7 @@ COPY = {
         "readiness_label": "上手方式",
         "try_label": "立即下载或体验",
         "feedback_label": "需要帮助？",
-        "review_label": "真实用户好评",
+        "review_label": "用户评价",
         "review_source_label": "在商店查看评价",
         "filter_toggle_label": "筛选产品",
         "filter_panel_heading": "快速找到你需要的工具",
@@ -114,15 +114,15 @@ COPY = {
         },
         "open_source_prefix": "开源",
         "direct_email_label": "邮件联系我们",
-        "direct_email_url": "mailto:breet.jia@gmail.com?subject=%5BHD%20Dev%20Team%5D%20%E4%BA%A7%E5%93%81%E5%92%A8%E8%AF%A2%E4%B8%8E%E5%90%88%E4%BD%9C",
+        "direct_email_url": "mailto:breet.jia@gmail.com?subject=%5BHDDevTeam%5D%20%E4%BA%A7%E5%93%81%E5%92%A8%E8%AF%A2%E4%B8%8E%E5%90%88%E4%BD%9C",
         "other_locale_url": "/en/",
         "other_locale_label": "English",
-        "footer_copy": "感谢体验我们（HD Dev Team）用心打磨的每一款工具。每张卡片均提供自动归类的邮件直达入口，欢迎随时来信交流。",
+        "footer_copy": "感谢体验我们（HDDevTeam）用心打磨的每一款工具。每张卡片均提供自动归类的邮件直达入口，欢迎随时来信交流。",
     },
     "en": {
         "lang": "en",
         "og_locale": "en_US",
-        "title": "HD Dev Team | Thoughtful Apps & Tools for Everyday Work, Life & Creativity",
+        "title": "HDDevTeam | Thoughtful Apps & Tools for Everyday Work, Life & Creativity",
         "description": "Discover focused apps and productivity tools we build for iPhone, Android, Mac, Apple Watch, VS Code, and the web—designed to save you time in recording, family tracking, and daily workflows.",
         "skip_link": "Skip to main content",
         "language_nav_label": "Language",
@@ -148,7 +148,7 @@ COPY = {
         "readiness_label": "Getting started",
         "try_label": "Get started",
         "feedback_label": "Need a hand?",
-        "review_label": "What users love",
+        "review_label": "User review",
         "review_source_label": "Read on the store",
         "filter_toggle_label": "Filter apps",
         "filter_panel_heading": "Quickly narrow down what you need",
@@ -216,10 +216,10 @@ COPY = {
         },
         "open_source_prefix": "Open source",
         "direct_email_label": "Email us directly",
-        "direct_email_url": "mailto:breet.jia@gmail.com?subject=%5BHD%20Dev%20Team%5D%20Product%20Inquiry",
+        "direct_email_url": "mailto:breet.jia@gmail.com?subject=%5BHDDevTeam%5D%20Product%20Inquiry",
         "other_locale_url": "/",
         "other_locale_label": "简体中文",
-        "footer_copy": "Crafted with care by us at HD Dev Team. Every card includes a pre-tagged email link so your questions and ideas land right in the right inbox.",
+        "footer_copy": "Crafted with care by us at HDDevTeam. Every card includes a pre-tagged email link so your questions and ideas land right in the right inbox.",
     },
 }
 
@@ -300,10 +300,13 @@ def _render_review(project: dict, locale: str, copy: dict, platform_group: str |
     if not matching_reviews:
         return ""
     review = matching_reviews[0]
-    details = [review["source_label"]]
+    meta_parts: list[str] = []
+    if review.get("author"):
+        meta_parts.append(f'<span class="product-review__author">{_escape(review["author"])}</span>')
+    meta_parts.append(_escape(review["source_label"]))
     if review.get("rating") is not None:
-        details.append(f'{review["rating"]}★')
-    details.append(review["published_at"])
+        meta_parts.append(_escape(f'{review["rating"]}★'))
+    meta_parts.append(_escape(review["published_at"]))
     context_note = ""
     if review.get("context_note"):
         context_note = (
@@ -312,9 +315,8 @@ def _render_review(project: dict, locale: str, copy: dict, platform_group: str |
         )
     return (
         f'<figure class="product-review" aria-label="{_escape(copy["review_label"])}">'
-        f'<figcaption class="product-review__label">{_escape(copy["review_label"])} · '
-        f'{_escape(" · ".join(details))}</figcaption>'
-        f'<blockquote><p>{_escape(review["quote"])}</p></blockquote>'
+        f'<blockquote><p>“{_escape(review["quote"])}”</p></blockquote>'
+        f'<figcaption class="product-review__label">{" · ".join(meta_parts)}</figcaption>'
         f'{context_note}'
         f'<a class="product-review__source" href="{_escape(review["source_url"])}" '
         'target="_blank" rel="noopener noreferrer">'
@@ -642,7 +644,7 @@ def _render_json_ld(catalog: dict, locale: str, copy: dict, canonical: str) -> s
             "applicationCategory": copy["form_labels"][project["project_form"]],
             "author": {
                 "@type": "Organization",
-                "name": "HD Dev Team",
+                "name": "HDDevTeam",
                 "url": f"{SITE_ROOT}/",
             },
         }
@@ -864,7 +866,7 @@ def render_cross_promo_script(catalog: dict) -> str:
     ].slice(0, limit);
 
     const hubHref = `${{HUB}}${{isZh ? "/" : "/en/"}}`;
-    const heading = isZh ? "由 HD Dev Team 打造 · 猜你也会用得上" : "More tools from HD Dev Team";
+    const heading = isZh ? "由 HDDevTeam 打造 · 猜你也会用得上" : "More tools from HDDevTeam";
     const allLabel = isZh ? "浏览我们的全部工具 →" : "See all our apps & tools →";
     host.setAttribute("aria-label", heading);
 
