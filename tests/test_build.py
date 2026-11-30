@@ -8,7 +8,7 @@ from xml.etree import ElementTree
 
 from scripts.build_site import build_site, load_catalog, render_page
 from scripts.check_site import check_site
-from scripts.validate_catalog import PLATFORM_TO_GROUP
+from scripts.validate_catalog import project_display_groups
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -98,11 +98,11 @@ class SiteBuildTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue((ROOT / "index.html").exists())
 
-    def test_generated_cards_are_grouped_by_every_supported_platform(self):
+    def test_generated_cards_use_platform_groups_and_a_separate_vscode_category(self):
         page = render_page(self.catalog, "en")
 
         for project in self.catalog["projects"]:
-            expected_groups = {PLATFORM_TO_GROUP[platform] for platform in project["platforms"]}
+            expected_groups = project_display_groups(project)
             project_cards = re.findall(
                 rf'<article class="product-card"[^>]*data-project-id="{re.escape(project["id"])}"[^>]*>',
                 page,
@@ -143,10 +143,57 @@ class SiteBuildTests(unittest.TestCase):
             with self.subTest(locale=locale):
                 self.assertIn('<div class="filter-panel" id="filter-panel" hidden>', render_page(self.catalog, locale))
 
+    def test_filter_selects_omit_unused_source_status_values(self):
+        for locale in ("zh-Hans", "en"):
+            with self.subTest(locale=locale):
+                page = render_page(self.catalog, locale)
+                self.assertNotIn('<option value="not_applicable">', page)
+
+    def test_pages_use_first_person_value_driven_voice(self):
+        zh_page = render_page(self.catalog, "zh-Hans")
+        en_page = render_page(self.catalog, "en")
+
+        self.assertIn("把繁琐交给工具，把精力留给生活与创作", zh_page)
+        self.assertIn("需要帮助？", zh_page)
+        for discouraged_phrase in (
+            "联系开发者",
+            "许可证未确认",
+            "未能确认正式许可证",
+            "独立开发的应用",
+            "探索独立应用",
+            "需要 Node.js",
+            "需要使用 Visual Studio",
+            "需安装 Poppler",
+        ):
+            self.assertNotIn(discouraged_phrase, zh_page)
+
+        self.assertIn("Less friction in your day, more flow in what matters", en_page)
+        self.assertIn("Need a hand?", en_page)
+        for discouraged_phrase in (
+            "Contact the developer",
+            "license unverified",
+            "license could not be verified",
+            "independently built apps",
+            "independent apps",
+            "requires Node.js",
+            "require Poppler",
+        ):
+            self.assertNotIn(discouraged_phrase, en_page)
+
+    def test_web_section_promotes_live_demo_over_extension_download(self):
+        zh_page = render_page(self.catalog, "zh-Hans")
+        browser_start = zh_page.index('id="project-smart-form-filler-browser"')
+        browser_card = zh_page[browser_start:zh_page.index("</article>", browser_start)]
+        web_start = zh_page.index('id="project-smart-form-filler-web"')
+        web_card = zh_page[web_start:zh_page.index("</article>", web_start)]
+
+        self.assertIn('data-kind="repository" data-primary="true"', browser_card)
+        self.assertIn('data-kind="demo" data-primary="true"', web_card)
+
     def test_card_feedback_groups_are_not_repeated_navigation_landmarks(self):
         page = render_page(self.catalog, "en")
         expected_placements = sum(
-            len({PLATFORM_TO_GROUP[platform] for platform in project["platforms"]})
+            len(project_display_groups(project))
             for project in self.catalog["projects"]
         )
 
@@ -178,9 +225,9 @@ class SiteBuildTests(unittest.TestCase):
         page = render_page(self.catalog, "en")
 
         used_groups = {
-            PLATFORM_TO_GROUP[platform]
+            group
             for project in self.catalog["projects"]
-            for platform in project["platforms"]
+            for group in project_display_groups(project)
         }
         for group in used_groups:
             self.assertIn(f'data-platform-section="{group}"', page)

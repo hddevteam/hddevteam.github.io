@@ -8,9 +8,9 @@ import sys
 from pathlib import Path
 
 try:
-    from .validate_catalog import PLATFORM_GROUPS, PLATFORM_TO_GROUP, validate_catalog
+    from .validate_catalog import PLATFORM_GROUPS, PLATFORM_TO_GROUP, project_display_groups, validate_catalog
 except ImportError:
-    from validate_catalog import PLATFORM_GROUPS, PLATFORM_TO_GROUP, validate_catalog
+    from validate_catalog import PLATFORM_GROUPS, PLATFORM_TO_GROUP, project_display_groups, validate_catalog
 
 
 SITE_ROOT = "https://hddevteam.github.io"
@@ -19,48 +19,51 @@ TEMPLATE_PATH = Path(__file__).resolve().parents[1] / "templates" / "page.html"
 COPY = {
     "zh-Hans": {
         "lang": "zh-Hans",
-        "title": "HD Dev Team｜按平台浏览应用与项目",
-        "description": "按 iPhone、Android、Mac、VS Code 等平台浏览独立开发的应用、开源项目和扩展，了解试用和反馈方式。",
+        "title": "HD Dev Team｜让创作、日常记录与效率更顺手的应用与工具",
+        "description": "探索我们为 iPhone、Android、Mac、Apple Watch、VS Code 与浏览器打造的实用 App 与效率工具——专注解决创作录制、家庭记录与日常办公中的真实痛点。",
         "skip_link": "跳到主要内容",
         "language_nav_label": "语言",
-        "hero_kicker": "iPhone · Android · Mac · 扩展",
-        "hero_heading": "发现一个值得试用的产品",
-        "hero_summary": "按你使用的设备和工具平台查找产品；每个项目都会列出支持的平台、试用方式和反馈入口。",
-        "browse_label": "浏览全部产品与项目",
-        "catalog_kicker": "产品目录",
-        "catalog_heading": "应用与项目",
-        "catalog_summary": "产品按支持的平台分组；跨平台产品会在对应分组中出现。每张卡片列出产品类型、支持平台、可查看的源码信息，以及实际的试用和反馈入口。需要配置或自行部署的项目会明确标注。",
-        "form_label": "类型",
-        "platform_label": "平台",
-        "source_label": "源码",
-        "readiness_label": "试用状态",
-        "try_label": "试用或获取",
-        "feedback_label": "反馈",
-        "filter_panel_heading": "按平台和项目类型筛选",
-        "filter_form_label": "项目类型",
-        "filter_platform_label": "平台分组",
-        "filter_source_label": "源码状态",
-        "filter_readiness_label": "试用状态",
+        "hero_kicker": "iPhone · iPad · Apple Watch · Mac · Android · VS Code",
+        "hero_heading": "把繁琐交给工具，把精力留给生活与创作",
+        "hero_summary": "从不卡壳的语音跟随提词录制、抬腕即记的手表录音，到陪伴全家的成长健康记录与编辑器效率插件——这里每一款产品，都源于我们想把日常小事做得更省心的初衷。挑一款适合你设备的试试看。",
+        "hero_illustration_alt": "在办公、旅途与居家日常中，用手机、电脑和手表轻松完成创作与记录。",
+        "browse_label": "挑选适合你的应用",
+        "catalog_kicker": "按设备与场景探索",
+        "catalog_heading": "找到刚好能帮上忙的那一款",
+        "catalog_summary": "无论你常用 iPhone、Mac、Android 还是 VS Code，都可以直接在对应分类下找到趁手的工具，一键前往应用商店下载或在线体验。",
+        "form_label": "形态",
+        "platform_label": "支持设备",
+        "source_label": "开源",
+        "readiness_label": "上手方式",
+        "try_label": "立即下载或体验",
+        "feedback_label": "需要帮助？",
+        "review_label": "真实用户好评",
+        "review_source_label": "在商店查看评价",
+        "filter_panel_heading": "快速找到你需要的工具",
+        "filter_form_label": "产品形态",
+        "filter_platform_label": "使用平台",
+        "filter_source_label": "开源情况",
+        "filter_readiness_label": "上手方式",
         "filter_all_label": "全部",
-        "filter_reset_label": "清除筛选",
-        "filter_results_template": "显示 {visible} / {total} 个项目",
+        "filter_reset_label": "重置筛选",
+        "filter_results_template": "为你找到 {visible} 款产品（共 {total} 款）",
         "platform_group_labels": {
             "apple_mobile_watch": "iPhone、iPad 与 Apple Watch",
-            "android": "Android",
-            "macos": "macOS",
-            "windows": "Windows",
+            "android": "Android 手机与平板",
+            "macos": "Mac 桌面应用",
+            "windows": "Windows 应用",
             "linux": "Linux",
-            "vscode": "VS Code",
-            "browser": "Chrome / Edge",
-            "web": "Web",
+            "vscode": "VS Code 效率扩展",
+            "browser": "Chrome / Edge 浏览器扩展",
+            "web": "Web 在线体验与自托管方案",
         },
         "form_labels": {
             "mobile_app": "移动应用",
             "desktop_app": "桌面应用",
             "vscode_extension": "VS Code 扩展",
             "browser_extension": "浏览器扩展",
-            "web_app_demo": "Web 应用或演示",
-            "library_or_tool": "库或工具",
+            "web_app_demo": "Web 应用",
+            "library_or_tool": "效率工具",
         },
         "platform_labels": {
             "ios": "iPhone",
@@ -75,68 +78,71 @@ COPY = {
             "web": "Web",
         },
         "readiness_labels": {
-            "ready": "可直接试用",
-            "setup_required": "需要配置",
-            "experimental": "实验项目",
+            "ready": "即装即用",
+            "setup_required": "支持按需配置",
+            "experimental": "抢先体验",
         },
         "source_status_labels": {
             "not_applicable": "不适用",
-            "public_source_unlicensed": "源码可查看，许可证未确认",
+            "public_source_unlicensed": "代码公开参考",
         },
         "source_filter_labels": {
-            "open_source": "开源",
-            "public_source_unlicensed": "源码可查看，许可证未确认",
+            "open_source": "开源项目",
+            "public_source_unlicensed": "代码公开参考",
             "not_applicable": "不适用",
         },
         "open_source_prefix": "开源",
         "other_locale_url": "/en/",
         "other_locale_label": "English",
-        "footer_copy": "HD Dev Team 的应用与项目目录。产品可用平台和要求以各自商店或项目页面为准。",
+        "footer_copy": "感谢体验我们（HD Dev Team）用心打磨的每一款小工具。如果你在使用中有任何想法或新需求，欢迎随时通过卡片下方的入口告诉我们。",
     },
     "en": {
         "lang": "en",
-        "title": "HD Dev Team | Apps and Projects by Platform",
-        "description": "Browse independently built apps, open-source projects, and extensions by iPhone, Android, Mac, VS Code, and other platforms, with direct try and feedback links.",
+        "title": "HD Dev Team | Thoughtful Apps & Tools for Everyday Work, Life & Creativity",
+        "description": "Discover focused apps and productivity tools we build for iPhone, Android, Mac, Apple Watch, VS Code, and the web—designed to save you time in recording, family tracking, and daily workflows.",
         "skip_link": "Skip to main content",
         "language_nav_label": "Language",
-        "hero_kicker": "iPhone · Android · Mac · Extensions",
-        "hero_heading": "Find a product you would like to try",
-        "hero_summary": "Find products by the device or tool platform you use; each project lists its supported platforms, trial options, and feedback links.",
-        "browse_label": "Browse all products and projects",
-        "catalog_kicker": "Product directory",
-        "catalog_heading": "Apps and projects",
-        "catalog_summary": "Products are grouped by supported platform, and cross-platform products appear in each matching group. Cards show the project type, supported platforms, available source information, and direct try and feedback links. Projects that need setup or self-hosting are labeled.",
-        "form_label": "Type",
-        "platform_label": "Platform",
-        "source_label": "Source",
-        "readiness_label": "Try status",
-        "try_label": "Try or get it",
-        "feedback_label": "Feedback",
-        "filter_panel_heading": "Filter by type and platform",
-        "filter_form_label": "Project type",
-        "filter_platform_label": "Platform group",
-        "filter_source_label": "Source status",
-        "filter_readiness_label": "Try status",
+        "hero_kicker": "iPhone · iPad · Apple Watch · Mac · Android · VS Code",
+        "hero_heading": "Less friction in your day, more flow in what matters",
+        "hero_summary": "From voice-following teleprompting and eyes-free Apple Watch recording to family trackers and one-click VS Code helpers—every app here is something we built to solve a real everyday headache. Pick your device and find your next favorite tool.",
+        "hero_illustration_alt": "Using thoughtful apps on phones, a laptop, and a smartwatch at work, on the go, and at home.",
+        "browse_label": "Find the right app for you",
+        "catalog_kicker": "Explore by device",
+        "catalog_heading": "Tools built around the devices you already use",
+        "catalog_summary": "Whether you live on iPhone, Mac, Android, or inside VS Code, jump straight to your platform below to see what each app can do for you and grab it in seconds.",
+        "form_label": "Format",
+        "platform_label": "Works on",
+        "source_label": "Open source",
+        "readiness_label": "Getting started",
+        "try_label": "Get started",
+        "feedback_label": "Need a hand?",
+        "review_label": "What users love",
+        "review_source_label": "Read on the store",
+        "filter_panel_heading": "Quickly narrow down what you need",
+        "filter_form_label": "Format",
+        "filter_platform_label": "Your platform",
+        "filter_source_label": "Open source",
+        "filter_readiness_label": "Getting started",
         "filter_all_label": "All",
-        "filter_reset_label": "Clear filters",
-        "filter_results_template": "Showing {visible} of {total} projects",
+        "filter_reset_label": "Reset",
+        "filter_results_template": "Showing {visible} of {total} apps & tools",
         "platform_group_labels": {
             "apple_mobile_watch": "iPhone, iPad & Apple Watch",
-            "android": "Android",
-            "macos": "macOS",
-            "windows": "Windows",
+            "android": "Android Phones & Tablets",
+            "macos": "Mac Apps",
+            "windows": "Windows Apps",
             "linux": "Linux",
-            "vscode": "VS Code",
-            "browser": "Chrome / Edge",
-            "web": "Web",
+            "vscode": "VS Code Productivity Extensions",
+            "browser": "Chrome & Edge Extensions",
+            "web": "Web Demos & Self-Hosted Apps",
         },
         "form_labels": {
             "mobile_app": "Mobile app",
             "desktop_app": "Desktop app",
             "vscode_extension": "VS Code extension",
             "browser_extension": "Browser extension",
-            "web_app_demo": "Web app or demo",
-            "library_or_tool": "Library or tool",
+            "web_app_demo": "Web app",
+            "library_or_tool": "Utility",
         },
         "platform_labels": {
             "ios": "iPhone",
@@ -151,23 +157,23 @@ COPY = {
             "web": "Web",
         },
         "readiness_labels": {
-            "ready": "Ready to try",
-            "setup_required": "Requires setup",
-            "experimental": "Experimental",
+            "ready": "Instant install",
+            "setup_required": "Quick setup",
+            "experimental": "Early preview",
         },
         "source_status_labels": {
             "not_applicable": "Not applicable",
-            "public_source_unlicensed": "Public source, license unverified",
+            "public_source_unlicensed": "Source available",
         },
         "source_filter_labels": {
             "open_source": "Open source",
-            "public_source_unlicensed": "Public source, license unverified",
+            "public_source_unlicensed": "Source available",
             "not_applicable": "Not applicable",
         },
         "open_source_prefix": "Open source",
         "other_locale_url": "/",
         "other_locale_label": "简体中文",
-        "footer_copy": "HD Dev Team's directory of apps and projects. Check each store or project page for current availability and requirements.",
+        "footer_copy": "Crafted with care by us at HD Dev Team. Have a feature wish or a question? Reach out anytime through the support link on any product card.",
     },
 }
 
@@ -188,11 +194,79 @@ def _render_action(action: dict, locale: str, *, feedback: bool = False) -> str:
         platforms_attr = f' data-platforms="{_escape(",".join(action["platforms"]))}"'
     localized_urls = action.get("url_by_locale")
     url = localized_urls["zh" if locale == "zh-Hans" else "en"] if localized_urls else action["url"]
+    target_attrs = "" if url.startswith("mailto:") else 'target="_blank" rel="noopener noreferrer"'
     return (
         f'<a class="{class_name}" href="{_escape(url)}" '
-        f'data-kind="{_escape(action["kind"])}"{primary_attr}{platforms_attr} '
-        'target="_blank" rel="noopener noreferrer">'
+        f'data-kind="{_escape(action["kind"])}"{primary_attr}{platforms_attr} {target_attrs}>'
         f'{_localized(action["label"], locale)}<span aria-hidden="true">↗</span></a>'
+    )
+
+
+PLATFORM_STORE_KINDS = {"app_store", "google_play", "browser_store"}
+
+
+def _action_is_available_in_group(action: dict, platform_group: str) -> bool:
+    """Keep store links in the matching platform category."""
+    if action.get("kind") not in PLATFORM_STORE_KINDS:
+        return True
+    return any(
+        PLATFORM_TO_GROUP.get(platform) == platform_group
+        for platform in action.get("platforms", [])
+    )
+
+
+def _select_group_actions(actions: list[dict], platform_group: str) -> list[dict]:
+    """Promote the action matching the current section's platform when available."""
+    available = [
+        dict(action) for action in actions
+        if _action_is_available_in_group(action, platform_group)
+    ]
+    if not available:
+        return []
+    matching_indexes = [
+        index for index, action in enumerate(available)
+        if action.get("platforms") and any(
+            PLATFORM_TO_GROUP.get(platform) == platform_group
+            for platform in action["platforms"]
+        )
+    ]
+    if matching_indexes and not any(available[i].get("primary") is True for i in matching_indexes):
+        promoted_index = matching_indexes[0]
+        promoted = dict(available.pop(promoted_index), primary=True)
+        return [promoted] + [dict(item, primary=False) for item in available]
+    if not any(action.get("primary") is True for action in available):
+        return [dict(action, primary=(index == 0)) for index, action in enumerate(available)]
+    return available
+
+
+def _render_review(project: dict, locale: str, copy: dict, platform_group: str) -> str:
+    matching_reviews = [
+        review for review in project.get("reviews", [])
+        if any(PLATFORM_TO_GROUP.get(platform) == platform_group for platform in review["platforms"])
+    ]
+    if not matching_reviews:
+        return ""
+    review = matching_reviews[0]
+    details = [review["source_label"]]
+    if review.get("rating") is not None:
+        details.append(f'{review["rating"]}★')
+    details.append(review["published_at"])
+    context_note = ""
+    if review.get("context_note"):
+        context_note = (
+            f'<p class="product-review__context">'
+            f'{_localized(review["context_note"], locale)}</p>'
+        )
+    return (
+        f'<figure class="product-review" aria-label="{_escape(copy["review_label"])}">'
+        f'<figcaption class="product-review__label">{_escape(copy["review_label"])} · '
+        f'{_escape(" · ".join(details))}</figcaption>'
+        f'<blockquote><p>{_escape(review["quote"])}</p></blockquote>'
+        f'{context_note}'
+        f'<a class="product-review__source" href="{_escape(review["source_url"])}" '
+        'target="_blank" rel="noopener noreferrer">'
+        f'{_escape(copy["review_source_label"])}<span aria-hidden="true">↗</span></a>'
+        '</figure>'
     )
 
 
@@ -223,8 +297,17 @@ def _render_project(project: dict, locale: str, copy: dict, platform_group: str)
         f'<li><span class="metadata-label">{_escape(copy["readiness_label"])}</span>'
         f'<span class="readiness readiness--{_escape(project["readiness"])}">{_escape(copy["readiness_labels"][project["readiness"]])}</span></li>'
     )
-    actions = "".join(_render_action(action, locale) for action in project["actions"])
+    available_actions = _select_group_actions(project["actions"], platform_group)
+    actions = "".join(_render_action(action, locale) for action in available_actions)
     feedback = "".join(_render_action(action, locale, feedback=True) for action in project["feedback_actions"])
+    review = _render_review(project, locale, copy, platform_group)
+    feedback_section = ""
+    if feedback:
+        feedback_section = (
+            '<div class="feedback-actions">'
+            f'<span class="feedback-actions__label">{_escape(copy["feedback_label"])}</span>{feedback}'
+            '</div>'
+        )
     return (
         f'<article class="product-card" id="project-{_escape(project["id"])}-{_escape(platform_group)}" '
         f'data-project-id="{_escape(project["id"])}" '
@@ -234,16 +317,16 @@ def _render_project(project: dict, locale: str, copy: dict, platform_group: str)
         f'data-source-status="{_escape(project["source_status"])}" '
         f'data-readiness="{_escape(project["readiness"])}">'
         '<header class="product-card__header">'
+        f'<img class="product-card__icon" src="{_escape(project["icon"])}" alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async">'
         f'<h4>{_localized(project["name"], locale)}</h4>'
         '</header>'
         f'<p class="product-card__summary">{_localized(project["summary"], locale)}</p>'
+        f'{review}'
         f'<ul class="metadata-list">{metadata}</ul>'
         '<div class="product-card__actions">'
         f'<h4>{_escape(copy["try_label"])}</h4><div class="action-list">{actions}</div>'
         '</div>'
-        '<div class="feedback-actions">'
-        f'<span class="feedback-actions__label">{_escape(copy["feedback_label"])}</span>{feedback}'
-        '</div>'
+        f'{feedback_section}'
         '</article>'
     )
 
@@ -279,10 +362,12 @@ def _render_filter_panel(catalog: dict, copy: dict) -> str:
     projects = catalog["projects"]
     used_forms = {project["project_form"] for project in projects}
     used_platform_groups = {
-        PLATFORM_TO_GROUP[platform]
+        group
         for project in projects
-        for platform in project["platforms"]
+        for group in project_display_groups(project)
     }
+    used_sources = {project["source_status"] for project in projects}
+    used_readiness = {project["readiness"] for project in projects}
     form_options = [
         (value, copy["form_labels"][value]) for value in FORM_ORDER if value in used_forms
     ]
@@ -291,8 +376,16 @@ def _render_filter_panel(catalog: dict, copy: dict) -> str:
         for group in PLATFORM_GROUPS
         if group in used_platform_groups
     ]
-    source_options = [(value, copy["source_filter_labels"][value]) for value in SOURCE_ORDER]
-    readiness_options = [(value, copy["readiness_labels"][value]) for value in READINESS_ORDER]
+    source_options = [
+        (value, copy["source_filter_labels"][value])
+        for value in SOURCE_ORDER
+        if value in used_sources
+    ]
+    readiness_options = [
+        (value, copy["readiness_labels"][value])
+        for value in READINESS_ORDER
+        if value in used_readiness
+    ]
     return (
         '<div class="filter-panel" id="filter-panel" hidden>'
         f'<h3>{_escape(copy["filter_panel_heading"])}</h3>'
@@ -312,10 +405,10 @@ def _render_filter_panel(catalog: dict, copy: dict) -> str:
 
 def _render_platform_groups(catalog: dict, locale: str, copy: dict) -> str:
     sections: list[str] = []
-    for group, platforms in PLATFORM_GROUPS.items():
+    for group in PLATFORM_GROUPS:
         projects = [
             project for project in catalog["projects"]
-            if set(project["platforms"]).intersection(platforms)
+            if group in project_display_groups(project)
         ]
         if not projects:
             continue
@@ -374,6 +467,7 @@ def render_page(catalog: dict, locale: str) -> str:
         "hero_kicker": copy["hero_kicker"],
         "hero_heading": copy["hero_heading"],
         "hero_summary": copy["hero_summary"],
+        "hero_illustration_alt": copy["hero_illustration_alt"],
         "browse_label": copy["browse_label"],
         "catalog_kicker": copy["catalog_kicker"],
         "catalog_heading": copy["catalog_heading"],

@@ -10,10 +10,10 @@ from xml.etree import ElementTree
 
 try:
     from .build_site import SITE_ROOT, load_catalog
-    from .validate_catalog import PLATFORM_TO_GROUP
+    from .validate_catalog import project_display_groups
 except ImportError:
     from build_site import SITE_ROOT, load_catalog
-    from validate_catalog import PLATFORM_TO_GROUP
+    from validate_catalog import project_display_groups
 
 
 LOCALES = {
@@ -68,6 +68,8 @@ class _PageParser(HTMLParser):
             if "alternate" in rel and values.get("hreflang"):
                 self.alternates[values["hreflang"]] = href
         if tag == "script" and values.get("src"):
+            self.references.append(values["src"])
+        if tag == "img" and values.get("src"):
             self.references.append(values["src"])
         if tag == "a":
             self._current_anchor = []
@@ -144,7 +146,7 @@ def check_site(root: Path) -> list[str]:
         return [str(error)]
     expected_ids = {project["id"] for project in catalog["projects"]}
     expected_groups = {
-        project["id"]: {PLATFORM_TO_GROUP[platform] for platform in project["platforms"]}
+        project["id"]: project_display_groups(project)
         for project in catalog["projects"]
     }
     expected_card_count = sum(len(groups) for groups in expected_groups.values())
@@ -232,12 +234,12 @@ def main() -> int:
     catalog = load_catalog(root / "data" / "projects.json")
     product_count = len(catalog["projects"])
     placement_count = sum(
-        len({PLATFORM_TO_GROUP[platform] for platform in project["platforms"]})
+        len(project_display_groups(project))
         for project in catalog["projects"]
     )
     print(
         f"Site check passed: {len(LOCALES)} locales, {product_count} products "
-        f"across {placement_count} platform card placements"
+        f"across {placement_count} catalog placements"
     )
     return 0
 

@@ -6,8 +6,9 @@ from scripts.validate_catalog import validate_catalog
 def make_project(**overrides):
     project = {
         "id": "sample-app",
+        "icon": "/assets/projects/sample-app.png",
         "name": {"zh": "示例应用", "en": "Sample App"},
-        "summary": {"zh": "帮助用户完成一件事。", "en": "Helps people do one thing."},
+        "summary": {"zh": "我们打造的应用，帮你完成一件事。", "en": "Our app to help you get one thing done."},
         "project_form": "mobile_app",
         "platforms": ["ios"],
         "source_status": "not_public",

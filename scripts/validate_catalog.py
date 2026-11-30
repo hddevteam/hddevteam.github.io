@@ -48,6 +48,19 @@ PLATFORM_TO_GROUP = {
 PLATFORM_MEMBERSHIP_COUNT = sum(len(platforms) for platforms in PLATFORM_GROUPS.values())
 if set(PLATFORM_TO_GROUP) != PLATFORMS or len(PLATFORM_TO_GROUP) != PLATFORM_MEMBERSHIP_COUNT:
     raise RuntimeError("PLATFORM_GROUPS must cover every supported platform exactly once")
+
+
+def project_display_groups(project: dict) -> set[str]:
+    """Return catalog sections for a project while keeping its platform list intact."""
+    if project.get("project_form") == "vscode_extension":
+        return {"vscode"}
+    return {
+        PLATFORM_TO_GROUP[platform]
+        for platform in project.get("platforms", [])
+        if platform in PLATFORM_TO_GROUP
+    }
+
+
 SOURCE_STATUSES = {
     "open_source",
     "public_source_unlicensed",
@@ -66,9 +79,6 @@ ACTION_KINDS = {
 }
 FEEDBACK_KINDS = {
     "support",
-    "app_review",
-    "google_play_review",
-    "marketplace_review",
     "issues",
     "discussions",
 }
@@ -78,12 +88,9 @@ STORE_PLATFORMS = {
     "marketplace": {"vscode"},
     "browser_store": {"browser"},
 }
-FEEDBACK_PLATFORMS = {
-    "app_review": {"ios", "ipados", "macos", "watchos"},
-    "google_play_review": {"android"},
-    "marketplace_review": {"vscode"},
-}
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+ICON_PATH = re.compile(r"^/assets/projects/[a-z0-9-]+\.(?:png|jpe?g|webp|svg)$", re.IGNORECASE)
+MAILTO = re.compile(r"^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$", re.IGNORECASE)
 
 
 def _is_https_url(value: object) -> bool:
@@ -94,6 +101,12 @@ def _is_https_url(value: object) -> bool:
     except ValueError:
         return False
     return parsed.scheme == "https" and bool(parsed.netloc)
+
+
+def _is_feedback_url(value: object, kind: object) -> bool:
+    return _is_https_url(value) or (
+        kind == "support" and isinstance(value, str) and bool(MAILTO.fullmatch(value.strip()))
+    )
 
 
 def _validate_bilingual(value: object, field: str, errors: list[str], context: str) -> None:
@@ -121,8 +134,14 @@ def _validate_labeled_url(
         errors.append(f"{context}: unsupported {field} kind {item.get('kind')!r}")
     urls_by_locale = item.get("url_by_locale")
     if urls_by_locale is None:
-        if not _is_https_url(item.get("url")):
-            errors.append(f"{context}: {field} URL must use HTTPS")
+        valid_url = (
+            _is_feedback_url(item.get("url"), item.get("kind"))
+            if field == "feedback"
+            else _is_https_url(item.get("url"))
+        )
+        if not valid_url:
+            suffix = " or a verified support email" if field == "feedback" else ""
+            errors.append(f"{context}: {field} URL must use HTTPS{suffix}")
     else:
         if item.get("url") is not None:
             errors.append(f"{context}: {field} must provide either url or url_by_locale, not both")
@@ -130,8 +149,14 @@ def _validate_labeled_url(
             errors.append(f"{context}: {field} url_by_locale must include exactly zh and en URLs")
         else:
             for locale in ("zh", "en"):
-                if not _is_https_url(urls_by_locale[locale]):
-                    errors.append(f"{context}: {field} {locale} URL must use HTTPS")
+                valid_url = (
+                    _is_feedback_url(urls_by_locale[locale], item.get("kind"))
+                    if field == "feedback"
+                    else _is_https_url(urls_by_locale[locale])
+                )
+                if not valid_url:
+                    suffix = " or a verified support email" if field == "feedback" else ""
+                    errors.append(f"{context}: {field} {locale} URL must use HTTPS{suffix}")
     _validate_bilingual(item.get("label"), f"{field} label", errors, context)
     return item
 
@@ -164,6 +189,9 @@ def validate_catalog(catalog: dict) -> list[str]:
 
         _validate_bilingual(project.get("name"), "name", errors, context)
         _validate_bilingual(project.get("summary"), "summary", errors, context)
+        icon = project.get("icon")
+        if not isinstance(icon, str) or not ICON_PATH.fullmatch(icon):
+            errors.append(f"{context}: icon must be a local image path under /assets/projects/")
 
         if project.get("project_form") not in PROJECT_FORMS:
             errors.append(f"{context}: unsupported project_form {project.get('project_form')!r}")
@@ -256,18 +284,51 @@ def validate_catalog(catalog: dict) -> list[str]:
             )
             if feedback:
                 feedback_platforms = feedback.get("platforms")
-                required_platforms = FEEDBACK_PLATFORMS.get(feedback.get("kind"))
-                if required_platforms and (not isinstance(feedback_platforms, list) or not feedback_platforms):
-                    errors.append(f"{feedback_context}: {feedback.get('kind')} requires one or more platforms")
-                elif feedback_platforms is not None:
+                if feedback_platforms is not None:
                     if not isinstance(feedback_platforms, list) or not feedback_platforms:
                         errors.append(f"{feedback_context}: platforms must be a non-empty list")
                     else:
                         for platform in feedback_platforms:
                             if platform not in PLATFORMS or platform not in platforms:
                                 errors.append(f"{feedback_context}: platform {platform!r} must match a project platform")
-                            elif required_platforms and platform not in required_platforms:
-                                errors.append(f"{feedback_context}: {feedback.get('kind')} platform {platform!r} is incompatible")
+
+        reviews = project.get("reviews", [])
+        if not isinstance(reviews, list):
+            errors.append(f"{context}: reviews must be a list")
+            reviews = []
+        for review_index, review in enumerate(reviews):
+            review_context = f"{context} review[{review_index}]"
+            if not isinstance(review, dict):
+                errors.append(f"{review_context} must be an object")
+                continue
+            review_platforms = review.get("platforms")
+            if not isinstance(review_platforms, list) or not review_platforms:
+                errors.append(f"{review_context}: platforms must be a non-empty list")
+            else:
+                for platform in review_platforms:
+                    if platform not in PLATFORMS or platform not in platforms:
+                        errors.append(f"{review_context}: platform {platform!r} must match a project platform")
+                if len(set(platform for platform in review_platforms if isinstance(platform, str))) != len(review_platforms):
+                    errors.append(f"{review_context}: platforms must not contain duplicates")
+            if not isinstance(review.get("source_label"), str) or not review["source_label"].strip():
+                errors.append(f"{review_context}: source_label is required")
+            if not _is_https_url(review.get("source_url")):
+                errors.append(f"{review_context}: source_url must use HTTPS")
+            if not isinstance(review.get("quote"), str) or not review["quote"].strip():
+                errors.append(f"{review_context}: quote is required")
+            elif review.get("language") == "en" and len(review["quote"].split()) > 25:
+                errors.append(f"{review_context}: English quote must be no longer than 25 words")
+            if review.get("language") not in {"zh-Hans", "en"}:
+                errors.append(f"{review_context}: language must be zh-Hans or en")
+            try:
+                date.fromisoformat(review.get("published_at", ""))
+            except (TypeError, ValueError):
+                errors.append(f"{review_context}: published_at must be an ISO date")
+            rating = review.get("rating")
+            if rating is not None and (not isinstance(rating, int) or not 1 <= rating <= 5):
+                errors.append(f"{review_context}: rating must be an integer from 1 to 5")
+            if review.get("context_note") is not None:
+                _validate_bilingual(review.get("context_note"), "review context_note", errors, review_context)
 
         evidence = project.get("evidence")
         if not isinstance(evidence, list) or not evidence:
