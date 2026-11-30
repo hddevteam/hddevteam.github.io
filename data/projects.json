@@ -153,7 +153,7 @@
         "zh": "使用设备端模型，在弱网或离线场景提供问答、翻译等辅助。",
         "en": "Use on-device models for questions, translation, and other help when the network is weak or unavailable."
       },
-      "primary_category": "ai_demos_experiments",
+      "primary_category": "productivity_assistants",
       "project_form": "mobile_app",
       "platforms": ["ios", "ipados", "android"],
       "source_status": "not_public",

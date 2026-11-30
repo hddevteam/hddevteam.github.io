@@ -46,6 +46,7 @@ COPY = {
         "filter_results_template": "显示 {visible} / {total} 个项目",
         "category_labels": {
             "writing_speaking_learning": "写作、表达与学习",
+            "productivity_assistants": "效率与个人助理",
             "family_health_care": "家庭健康与照护",
             "device_photo_utilities": "设备与照片工具",
             "developer_tools": "开发者工具",
@@ -121,6 +122,7 @@ COPY = {
         "filter_results_template": "Showing {visible} of {total} projects",
         "category_labels": {
             "writing_speaking_learning": "Writing, speaking & learning",
+            "productivity_assistants": "Productivity & personal assistants",
             "family_health_care": "Family health & care",
             "device_photo_utilities": "Device & photo utilities",
             "developer_tools": "Developer tools",
@@ -253,6 +255,7 @@ SOURCE_ORDER = ["open_source", "public_source_unlicensed", "not_public", "not_ap
 READINESS_ORDER = ["ready", "setup_required", "experimental"]
 CATEGORY_ORDER = [
     "writing_speaking_learning",
+    "productivity_assistants",
     "family_health_care",
     "device_photo_utilities",
     "developer_tools",

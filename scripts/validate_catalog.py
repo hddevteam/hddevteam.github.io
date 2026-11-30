@@ -56,6 +56,7 @@ FEEDBACK_KINDS = {
 }
 CATEGORIES = {
     "writing_speaking_learning",
+    "productivity_assistants",
     "family_health_care",
     "device_photo_utilities",
     "developer_tools",
