@@ -78,14 +78,12 @@ COPY = {
             "experimental": "实验项目",
         },
         "source_status_labels": {
-            "not_public": "源码未公开",
             "not_applicable": "不适用",
             "public_source_unlicensed": "源码可查看，许可证未确认",
         },
         "source_filter_labels": {
             "open_source": "开源",
             "public_source_unlicensed": "源码可查看，许可证未确认",
-            "not_public": "源码未公开",
             "not_applicable": "不适用",
         },
         "open_source_prefix": "开源",
@@ -154,14 +152,12 @@ COPY = {
             "experimental": "Experimental",
         },
         "source_status_labels": {
-            "not_public": "Source not public",
             "not_applicable": "Not applicable",
             "public_source_unlicensed": "Public source, license unverified",
         },
         "source_filter_labels": {
             "open_source": "Open source",
             "public_source_unlicensed": "Public source, license unverified",
-            "not_public": "Source not public",
             "not_applicable": "Not applicable",
         },
         "open_source_prefix": "Open source",
@@ -209,11 +205,17 @@ def _render_project(project: dict, locale: str, copy: dict) -> str:
         f'<span class="chip">{_escape(copy["platform_labels"][platform])}</span>'
         for platform in project["platforms"]
     )
+    source_metadata = ""
+    if project["source_status"] != "not_public":
+        source_metadata = (
+            f'<li><span class="metadata-label">{_escape(copy["source_label"])}</span>'
+            f'<span class="source-status source-status--{_escape(project["source_status"])}">'
+            f'{_source_label(project, copy)}</span></li>'
+        )
     metadata = (
         f'<li><span class="metadata-label">{_escape(copy["form_label"])}</span><span>{form}</span></li>'
         f'<li><span class="metadata-label">{_escape(copy["platform_label"])}</span><span class="chip-list">{platforms}</span></li>'
-        f'<li><span class="metadata-label">{_escape(copy["source_label"])}</span>'
-        f'<span class="source-status source-status--{_escape(project["source_status"])}">{_source_label(project, copy)}</span></li>'
+        f'{source_metadata}'
         f'<li><span class="metadata-label">{_escape(copy["readiness_label"])}</span>'
         f'<span class="readiness readiness--{_escape(project["readiness"])}">{_escape(copy["readiness_labels"][project["readiness"]])}</span></li>'
     )
@@ -251,7 +253,7 @@ FORM_ORDER = [
     "library_or_tool",
 ]
 PLATFORM_ORDER = ["ios", "ipados", "watchos", "android", "macos", "windows", "linux", "vscode", "browser", "web"]
-SOURCE_ORDER = ["open_source", "public_source_unlicensed", "not_public", "not_applicable"]
+SOURCE_ORDER = ["open_source", "public_source_unlicensed", "not_applicable"]
 READINESS_ORDER = ["ready", "setup_required", "experimental"]
 CATEGORY_ORDER = [
     "writing_speaking_learning",

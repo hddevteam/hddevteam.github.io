@@ -345,7 +345,6 @@ main,
   color: #6b4a10;
 }
 
-.source-status--not_public,
 .source-status--not_applicable,
 .readiness--setup_required {
   background: #eef1f4;
