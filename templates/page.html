@@ -5,12 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{title}}</title>
     <meta name="description" content="{{description}}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HD Dev Team">
+    <meta property="og:locale" content="{{og_locale}}">
+    <meta property="og:title" content="{{title}}">
+    <meta property="og:description" content="{{description}}">
+    <meta property="og:url" content="{{canonical}}">
+    <meta property="og:image" content="https://hddevteam.github.io/assets/catalog/product-discovery-hero.webp">
+    <meta property="og:image:alt" content="{{hero_illustration_alt}}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{title}}">
+    <meta name="twitter:description" content="{{description}}">
+    <meta name="twitter:image" content="https://hddevteam.github.io/assets/catalog/product-discovery-hero.webp">
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="canonical" href="{{canonical}}">
     <link rel="alternate" hreflang="zh-Hans" href="https://hddevteam.github.io/">
     <link rel="alternate" hreflang="en" href="https://hddevteam.github.io/en/">
     <link rel="alternate" hreflang="x-default" href="https://hddevteam.github.io/">
     <link rel="stylesheet" href="/assets/css/site.css">
+    <script type="application/ld+json">{{json_ld}}</script>
     <script defer src="/assets/js/catalog-filters.js"></script>
   </head>
   <body>
@@ -26,7 +39,10 @@
         <p class="eyebrow">{{hero_kicker}}</p>
         <h1 id="hero-title">{{hero_heading}}</h1>
         <p class="hero-summary">{{hero_summary}}</p>
-        <a class="button button-primary" href="#products">{{browse_label}}</a>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#featured">{{browse_label}}</a>
+          {{platform_quick_nav}}
+        </div>
         <img
           class="hero__illustration"
           src="/assets/catalog/product-discovery-hero.webp"
@@ -36,6 +52,7 @@
           fetchpriority="high"
           decoding="async">
       </section>
+      {{featured_section}}
       <section class="catalog" id="products" aria-labelledby="catalog-title">
         <div class="section-heading">
           <div>
@@ -46,11 +63,15 @@
         </div>
         {{filter_panel}}
         {{platform_groups}}
+        {{archived_section}}
       </section>
     </main>
     <footer class="site-footer">
       <p>{{footer_copy}}</p>
-      <a href="{{other_locale_url}}">{{other_locale_label}}</a>
+      <div class="site-footer__links">
+        <a href="{{direct_email_url}}">{{direct_email_label}}</a>
+        <a href="{{other_locale_url}}">{{other_locale_label}}</a>
+      </div>
     </footer>
   </body>
 </html>

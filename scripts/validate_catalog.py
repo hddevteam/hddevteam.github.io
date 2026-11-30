@@ -52,6 +52,8 @@ if set(PLATFORM_TO_GROUP) != PLATFORMS or len(PLATFORM_TO_GROUP) != PLATFORM_MEM
 
 def project_display_groups(project: dict) -> set[str]:
     """Return catalog sections for a project while keeping its platform list intact."""
+    if project.get("archived") is True:
+        return {"archived"}
     if project.get("project_form") == "vscode_extension":
         return {"vscode"}
     return {
@@ -90,7 +92,7 @@ STORE_PLATFORMS = {
 }
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 ICON_PATH = re.compile(r"^/assets/projects/[a-z0-9-]+\.(?:png|jpe?g|webp|svg)$", re.IGNORECASE)
-MAILTO = re.compile(r"^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$", re.IGNORECASE)
+MAILTO = re.compile(r"^mailto:[^\s@?]+@[^\s@?]+\.[^\s@?]+(?:\?[^\s]*)?$", re.IGNORECASE)
 
 
 def _is_https_url(value: object) -> bool:
@@ -228,6 +230,30 @@ def validate_catalog(catalog: dict) -> list[str]:
         if project.get("readiness") not in READINESS:
             errors.append(f"{context}: unsupported readiness {project.get('readiness')!r}")
 
+        for boolean_field in ("featured", "archived"):
+            if project.get(boolean_field) not in (True, False, None):
+                errors.append(f"{context}: {boolean_field} must be a boolean")
+        if project.get("featured") is True and project.get("archived") is True:
+            errors.append(f"{context}: archived projects must not be featured")
+
+        highlights = project.get("highlights")
+        if highlights is not None:
+            if not isinstance(highlights, list) or not highlights:
+                errors.append(f"{context}: highlights must be a non-empty list")
+            else:
+                for highlight_index, badge in enumerate(highlights):
+                    _validate_bilingual(badge, f"highlights[{highlight_index}]", errors, context)
+
+        related_product = project.get("related_product")
+        if related_product is not None:
+            if not isinstance(related_product, dict):
+                errors.append(f"{context}: related_product must be an object")
+            else:
+                target_id = related_product.get("id")
+                if not isinstance(target_id, str) or not SLUG.fullmatch(target_id):
+                    errors.append(f"{context}: related_product.id must be a valid project slug")
+                _validate_bilingual(related_product.get("note"), "related_product note", errors, context)
+
         actions = project.get("actions")
         if not isinstance(actions, list) or not actions:
             errors.append(f"{context}: at least one public action is required")
@@ -343,6 +369,12 @@ def validate_catalog(catalog: dict) -> list[str]:
                 date.fromisoformat(item.get("verified_at", ""))
             except (TypeError, ValueError):
                 errors.append(f"{evidence_context}: verified_at must be an ISO date")
+
+    for index, project in enumerate(projects):
+        if isinstance(project, dict) and isinstance(project.get("related_product"), dict):
+            target_id = project["related_product"].get("id")
+            if isinstance(target_id, str) and target_id not in seen_ids:
+                errors.append(f"project[{index}]: related_product.id {target_id!r} does not exist in catalog")
 
     return errors
 

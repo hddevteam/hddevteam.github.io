@@ -190,6 +190,35 @@ class SiteBuildTests(unittest.TestCase):
         self.assertIn('data-kind="repository" data-primary="true"', browser_card)
         self.assertIn('data-kind="demo" data-primary="true"', web_card)
 
+    def test_every_project_includes_structured_mailto_for_inbox_automation(self):
+        for project in self.catalog["projects"]:
+            with self.subTest(project=project["id"]):
+                mailto_actions = []
+                for fb in project["feedback_actions"]:
+                    urls = fb.get("url_by_locale") or {"zh": fb.get("url", ""), "en": fb.get("url", "")}
+                    if all(url.startswith("mailto:") and "subject=%5B" in url for url in urls.values()):
+                        mailto_actions.append(fb)
+                self.assertTrue(mailto_actions, f"{project['id']} should include a subject-tagged mailto link")
+
+    def test_featured_and_archived_sections_and_social_metadata(self):
+        build_site(ROOT)
+        for locale in ("zh-Hans", "en"):
+            page = render_page(self.catalog, locale)
+            with self.subTest(locale=locale):
+                self.assertIn('id="featured"', page)
+                self.assertIn('id="featured-scriptpace"', page)
+                self.assertIn('id="archived-details"', page)
+                self.assertIn('property="og:image"', page)
+                self.assertIn('name="twitter:card"', page)
+                self.assertIn('type="application/ld+json"', page)
+                self.assertNotIn('<ul class="metadata-list">', page)
+        widget_path = ROOT / "assets" / "js" / "cross-promo.js"
+        self.assertTrue(widget_path.is_file())
+        widget_source = widget_path.read_text(encoding="utf-8")
+        self.assertNotIn("attachShadow", widget_source)
+        self.assertNotIn("?from=", widget_source)
+        self.assertIn("https://scriptpace.github.io/", widget_source)
+
     def test_card_feedback_groups_are_not_repeated_navigation_landmarks(self):
         page = render_page(self.catalog, "en")
         expected_placements = sum(

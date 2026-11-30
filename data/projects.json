@@ -3,8 +3,13 @@
   "projects": [
     {
       "id": "scriptpace",
+      "featured": true,
       "icon": "/assets/projects/scriptpace.jpg",
       "name": {"zh": "稿随 ScriptPace", "en": "ScriptPace"},
+      "highlights": [
+        {"zh": "声音识别自动跟词", "en": "Voice-synced scroll"},
+        {"zh": "Apple Watch 免费遥控", "en": "Free Watch remote"}
+      ],
       "summary": {
         "zh": "录课、直播或演讲再也不怕卡壳忘词——台词随你的说话节奏自动跟进，Mac 边读边录，还能用 iPhone 随时排练、Apple Watch 抬腕翻页。",
         "en": "Speak naturally on camera without losing your place—your script scrolls with your voice as you record on Mac, rehearse on iPhone, or control playback from Apple Watch."
@@ -31,7 +36,15 @@
       "feedback_actions": [
         {
           "kind": "support",
-          "label": {"zh": "联系我们", "en": "Get help & feedback"},
+          "label": {"zh": "邮件反馈", "en": "Email us"},
+          "url_by_locale": {
+            "zh": "mailto:breet.jia@gmail.com?subject=%5BScriptPace%5D%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88%E4%B8%8E%E5%BB%BA%E8%AE%AE",
+            "en": "mailto:breet.jia@gmail.com?subject=%5BScriptPace%5D%20Feedback%20%26%20Support"
+          }
+        },
+        {
+          "kind": "support",
+          "label": {"zh": "支持与常见问题", "en": "Help & FAQ"},
           "url_by_locale": {
             "zh": "https://scriptpace.github.io/zh-hans/support.html",
             "en": "https://scriptpace.github.io/en/support.html"
@@ -62,8 +75,13 @@
     },
     {
       "id": "displaypreset",
+      "featured": true,
       "icon": "/assets/projects/displaypreset.png",
       "name": {"zh": "DisplayPreset", "en": "DisplayPreset"},
+      "highlights": [
+        {"zh": "免费无广告", "en": "Free & ad-free"},
+        {"zh": "纯本地轻量运行", "en": "100% local & lightweight"}
+      ],
       "summary": {
         "zh": "每次拔插外接显示器都要重新调分辨率和排列？在菜单栏一键保存并切换你的多屏工作布局，告别重复设置。",
         "en": "Tired of rearranging screens every time you plug into a dock or projector? Save your favorite Mac multi-display layouts and switch back in one click."
@@ -90,7 +108,15 @@
       "feedback_actions": [
         {
           "kind": "support",
-          "label": {"zh": "联系我们", "en": "Get help & feedback"},
+          "label": {"zh": "邮件反馈", "en": "Email us"},
+          "url_by_locale": {
+            "zh": "mailto:breet.jia@gmail.com?subject=%5BDisplayPreset%5D%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88%E4%B8%8E%E5%BB%BA%E8%AE%AE",
+            "en": "mailto:breet.jia@gmail.com?subject=%5BDisplayPreset%5D%20Feedback%20%26%20Support"
+          }
+        },
+        {
+          "kind": "support",
+          "label": {"zh": "支持与常见问题", "en": "Help & FAQ"},
           "url_by_locale": {
             "zh": "https://displayset.github.io/zh-hans-support.html",
             "en": "https://displayset.github.io/support.html"
@@ -121,8 +147,13 @@
     },
     {
       "id": "lexisprig",
+      "featured": true,
       "icon": "/assets/projects/lexisprig.jpg",
       "name": {"zh": "拾词贴 LexiSprig", "en": "LexiSprig"},
+      "highlights": [
+        {"zh": "实景拍照识词", "en": "Photo-to-vocab"},
+        {"zh": "多语情境短文", "en": "Multilingual stories"}
+      ],
       "summary": {
         "zh": "看到什么就能学什么——随手拍下身边的生活画面，自动把眼前物件变成精美多语词卡与地道短文，让外语记忆自然融入日常。",
         "en": "Learn a new language from the world around you—snap any everyday scene to turn real-life objects into visual vocabulary cards and bite-sized stories."
@@ -149,7 +180,15 @@
       "feedback_actions": [
         {
           "kind": "support",
-          "label": {"zh": "联系我们", "en": "Get help & feedback"},
+          "label": {"zh": "邮件反馈", "en": "Email us"},
+          "url_by_locale": {
+            "zh": "mailto:breet.jia@gmail.com?subject=%5BLexiSprig%5D%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88%E4%B8%8E%E5%BB%BA%E8%AE%AE",
+            "en": "mailto:breet.jia@gmail.com?subject=%5BLexiSprig%5D%20Feedback%20%26%20Support"
+          }
+        },
+        {
+          "kind": "support",
+          "label": {"zh": "支持与常见问题", "en": "Help & FAQ"},
           "url": "https://lexisprig-app.github.io/support.html"
         }
       ],
@@ -175,8 +214,13 @@
     },
     {
       "id": "alwayson-ai",
+      "featured": true,
       "icon": "/assets/projects/alwayson-ai.jpg",
       "name": {"zh": "备问 AlwaysOn AI", "en": "AlwaysOn AI"},
+      "highlights": [
+        {"zh": "无网离线可用", "en": "Works 100% offline"},
+        {"zh": "本地隐私保护", "en": "Private on-device"}
+      ],
       "summary": {
         "zh": "坐飞机、坐高铁、出国旅行没信号也能随时提问——完全在手机本地运行，断网照样帮你翻译、查资料、改文案，隐私留在自己手里。",
         "en": "Stay productive on flights, commutes, and trips abroad—get private Q&A, translation, and writing help right on your phone, even with zero signal."
@@ -210,7 +254,15 @@
       "feedback_actions": [
         {
           "kind": "support",
-          "label": {"zh": "联系我们", "en": "Get help & feedback"},
+          "label": {"zh": "邮件反馈", "en": "Email us"},
+          "url_by_locale": {
+            "zh": "mailto:breet.jia@gmail.com?subject=%5BAlwaysOn-AI%5D%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88%E4%B8%8E%E5%BB%BA%E8%AE%AE",
+            "en": "mailto:breet.jia@gmail.com?subject=%5BAlwaysOn-AI%5D%20Feedback%20%26%20Support"
+          }
+        },
+        {
+          "kind": "support",
+          "label": {"zh": "支持与常见问题", "en": "Help & FAQ"},
           "url": "https://beiwen-app.github.io/support.html"
         }
       ],
@@ -242,6 +294,17 @@
       "id": "inspirationdraft",
       "icon": "/assets/projects/inspirationdraft.jpg",
       "name": {"zh": "灵感稿 InspirationDraft", "en": "InspirationDraft"},
+      "highlights": [
+        {"zh": "秒记碎片灵感", "en": "Instant capture"},
+        {"zh": "本地 AI 启发", "en": "Private AI prompts"}
+      ],
+      "related_product": {
+        "id": "scriptpace",
+        "note": {
+          "zh": "写好讲稿准备上镜录制？搭配我们的「稿随 ScriptPace」语音跟随提词",
+          "en": "Ready to record your finished script? Pair it with ScriptPace voice teleprompting"
+        }
+      },
       "summary": {
         "zh": "别让一闪而过的好点子溜走——零负担记下碎片念头，闲下来再按自己的节奏慢慢延展成稿，卡壳时还能让本地 AI 陪你碰撞新方向。",
         "en": "Never lose a fleeting spark—jot down rough thoughts in seconds, shape them into full drafts at your own pace, and bounce ideas privately when you want a nudge."
@@ -268,7 +331,15 @@
       "feedback_actions": [
         {
           "kind": "support",
-          "label": {"zh": "联系我们", "en": "Get help & feedback"},
+          "label": {"zh": "邮件反馈", "en": "Email us"},
+          "url_by_locale": {
+            "zh": "mailto:breet.jia@gmail.com?subject=%5BInspirationDraft%5D%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88%E4%B8%8E%E5%BB%BA%E8%AE%AE",
+            "en": "mailto:breet.jia@gmail.com?subject=%5BInspirationDraft%5D%20Feedback%20%26%20Support"
+          }
+        },
+        {
+          "kind": "support",
+          "label": {"zh": "支持与常见问题", "en": "Help & FAQ"},
           "url": "https://inspiration-draft.github.io/support.html"
         }
       ],
@@ -294,8 +365,13 @@
     },
     {
       "id": "wristmark",
+      "featured": true,
       "icon": "/assets/projects/wristmark.jpg",
       "name": {"zh": "时扣 WristMark", "en": "WristMark"},
+      "highlights": [
+        {"zh": "手表盲按打标", "en": "Eyes-free Watch tap"},
+        {"zh": "离线语音转写", "en": "Offline transcription"}
+      ],
       "summary": {
         "zh": "开会、听课、访谈不用再低头掏手机——Apple Watch 抬腕盲按就能打下重点时间戳，结束后离线转写文字并自动理清核心要点与待办。",
         "en": "Stay present in meetings and lectures—tap your Apple Watch without looking to bookmark key moments, then get offline transcripts, summaries, and action items."
@@ -322,7 +398,15 @@
       "feedback_actions": [
         {
           "kind": "support",
-          "label": {"zh": "联系我们", "en": "Get help & feedback"},
+          "label": {"zh": "邮件反馈", "en": "Email us"},
+          "url_by_locale": {
+            "zh": "mailto:breet.jia@gmail.com?subject=%5BWristMark%5D%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88%E4%B8%8E%E5%BB%BA%E8%AE%AE",
+            "en": "mailto:breet.jia@gmail.com?subject=%5BWristMark%5D%20Feedback%20%26%20Support"
+          }
+        },
+        {
+          "kind": "support",
+          "label": {"zh": "支持与常见问题", "en": "Help & FAQ"},
           "url": "https://wristmark-app.github.io/support.html"
         }
       ],
@@ -350,6 +434,17 @@
       "id": "baby-care",
       "icon": "/assets/projects/baby-care.jpg",
       "name": {"zh": "Baby Care", "en": "Baby Care"},
+      "highlights": [
+        {"zh": "十年口碑育儿工具", "en": "Trusted for 10+ years"},
+        {"zh": "成长曲线与纪念日记", "en": "Growth charts & diary"}
+      ],
+      "related_product": {
+        "id": "family-health-tracker",
+        "note": {
+          "zh": "还想顺手记录全家人日常体征与看诊备忘？试试「家庭健康记录」",
+          "en": "Tracking health notes for the rest of the family too? Try Family Health Tracker"
+        }
+      },
       "summary": {
         "zh": "带娃手忙脚乱也不怕记混时间——单手几秒记下喂奶、睡眠、换尿布与身高体重曲线，更有成长日记留住宝宝珍贵的第一次。",
         "en": "Take the guesswork out of newborn and toddler care—log feedings, sleep, diapers, and growth charts in seconds, and keep a keepsake diary you will treasure for years."
@@ -390,7 +485,15 @@
       "feedback_actions": [
         {
           "kind": "support",
-          "label": {"zh": "联系我们", "en": "Get help & feedback"},
+          "label": {"zh": "邮件反馈", "en": "Email us"},
+          "url_by_locale": {
+            "zh": "mailto:breet.jia@gmail.com?subject=%5BBaby-Care%5D%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88%E4%B8%8E%E5%BB%BA%E8%AE%AE",
+            "en": "mailto:breet.jia@gmail.com?subject=%5BBaby-Care%5D%20Feedback%20%26%20Support"
+          }
+        },
+        {
+          "kind": "support",
+          "label": {"zh": "支持与常见问题", "en": "Help & FAQ"},
           "url": "https://hddevteam.github.io/BabyCareIOS/support.html"
         }
       ],
@@ -440,6 +543,10 @@
       "id": "family-health-tracker",
       "icon": "/assets/projects/family-health-tracker.jpg",
       "name": {"zh": "家庭健康记录 Family Health Tracker", "en": "Family Health Tracker"},
+      "highlights": [
+        {"zh": "全家一人一档", "en": "Multi-profile"},
+        {"zh": "私密健康日志", "en": "Private health log"}
+      ],
       "summary": {
         "zh": "把一家老小的体温、用药、症状与体征记录装进私密口袋本——平时随手记一笔，看诊复查时身体变化一目了然。",
         "en": "Keep your whole family's vitals, symptoms, medications, and wellness notes in one private journal—so every detail is ready at your fingertips for doctor visits."
@@ -466,8 +573,11 @@
       "feedback_actions": [
         {
           "kind": "support",
-          "label": {"zh": "给我们发邮件", "en": "Email us"},
-          "url": "mailto:breet.jia@gmail.com"
+          "label": {"zh": "邮件反馈", "en": "Email us"},
+          "url_by_locale": {
+            "zh": "mailto:breet.jia@gmail.com?subject=%5BFamily-Health-Tracker%5D%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88%E4%B8%8E%E5%BB%BA%E8%AE%AE",
+            "en": "mailto:breet.jia@gmail.com?subject=%5BFamily-Health-Tracker%5D%20Feedback%20%26%20Support"
+          }
         }
       ],
       "evidence": [
@@ -480,6 +590,10 @@
       "id": "smart-photo-sync",
       "icon": "/assets/projects/smart-photo-sync.jpg",
       "name": {"zh": "Smart Photo Sync", "en": "Smart Photo Sync"},
+      "highlights": [
+        {"zh": "宾得 / 理光无线导图", "en": "Pentax / Ricoh Wi-Fi"},
+        {"zh": "远程快门取景", "en": "Remote shutter"}
+      ],
       "summary": {
         "zh": "Pentax / Ricoh 相机外拍直出好搭档——连接稳定不掉线，在手机上流畅预览机身照片、批量无线导图并远程遥控快门，出门拍完马上就能发。",
         "en": "Get photos off your Pentax or Ricoh camera without fighting clunky Wi-Fi apps—preview shots smoothly, transfer batches wirelessly, and trigger the shutter from your phone."
@@ -513,7 +627,15 @@
       "feedback_actions": [
         {
           "kind": "support",
-          "label": {"zh": "联系我们", "en": "Get help & feedback"},
+          "label": {"zh": "邮件反馈", "en": "Email us"},
+          "url_by_locale": {
+            "zh": "mailto:breet.jia@gmail.com?subject=%5BSmart-Photo-Sync%5D%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88%E4%B8%8E%E5%BB%BA%E8%AE%AE",
+            "en": "mailto:breet.jia@gmail.com?subject=%5BSmart-Photo-Sync%5D%20Feedback%20%26%20Support"
+          }
+        },
+        {
+          "kind": "support",
+          "label": {"zh": "支持与常见问题", "en": "Help & FAQ"},
           "url_by_locale": {
             "zh": "https://hddevteam.github.io/pentaxPhotoSync81/#contact-zh",
             "en": "https://hddevteam.github.io/pentaxPhotoSync81/#contact-en"
@@ -563,6 +685,10 @@
       "id": "memoirai",
       "icon": "/assets/projects/memoirai.jpg",
       "name": {"zh": "MemoirAI", "en": "AIMemoir"},
+      "highlights": [
+        {"zh": "温暖提问引导", "en": "Guided story prompts"},
+        {"zh": "家庭记忆珍藏", "en": "Family keepsake"}
+      ],
       "summary": {
         "zh": "想留住父母长辈的人生故事或自己走过的岁月，却不知从何下笔？跟着温暖的启发式提问聊一聊，轻松把零散回忆整理成珍贵的家庭故事集。",
         "en": "Preserve your family's stories and your own life milestones without staring at a blank page—gentle prompts guide you to turn everyday memories into a lasting memoir."
@@ -589,7 +715,15 @@
       "feedback_actions": [
         {
           "kind": "support",
-          "label": {"zh": "联系我们", "en": "Get help & feedback"},
+          "label": {"zh": "邮件反馈", "en": "Email us"},
+          "url_by_locale": {
+            "zh": "mailto:breet.jia@gmail.com?subject=%5BMemoirAI%5D%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88%E4%B8%8E%E5%BB%BA%E8%AE%AE",
+            "en": "mailto:breet.jia@gmail.com?subject=%5BMemoirAI%5D%20Feedback%20%26%20Support"
+          }
+        },
+        {
+          "kind": "support",
+          "label": {"zh": "支持与常见问题", "en": "Help & FAQ"},
           "url": "https://hddevteam.github.io/MemoirAI/support.html"
         }
       ],
@@ -602,6 +736,10 @@
       "id": "timers4me",
       "icon": "/assets/projects/timers4me.png",
       "name": {"zh": "Timers4Me 计时器", "en": "Timers4Me Timer & Stopwatch"},
+      "highlights": [
+        {"zh": "多计时器并行", "en": "Parallel multi-timers"},
+        {"zh": "完整响铃历史", "en": "Full timer history"}
+      ],
       "summary": {
         "zh": "下厨煲汤、按时服药、间歇健身或专注学习，一个界面就能并行管理多个专属计时器、秒表与闹钟，每次响铃记录都清晰可查。",
         "en": "Juggle cooking, medication reminders, workouts, and study sessions effortlessly—run multiple labeled timers at once with a built-in stopwatch, alarms, and full history."
@@ -629,8 +767,11 @@
       "feedback_actions": [
         {
           "kind": "support",
-          "label": {"zh": "给我们发邮件", "en": "Email us"},
-          "url": "mailto:breet.jia@gmail.com"
+          "label": {"zh": "邮件反馈", "en": "Email us"},
+          "url_by_locale": {
+            "zh": "mailto:breet.jia@gmail.com?subject=%5BTimers4Me%5D%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88%E4%B8%8E%E5%BB%BA%E8%AE%AE",
+            "en": "mailto:breet.jia@gmail.com?subject=%5BTimers4Me%5D%20Feedback%20%26%20Support"
+          }
         }
       ],
       "evidence": [
@@ -663,6 +804,10 @@
       "id": "server-website-monitor-android",
       "icon": "/assets/projects/server-website-monitor-android.png",
       "name": {"zh": "Server & Website Monitor", "en": "Server & Website Monitor"},
+      "highlights": [
+        {"zh": "网站与服务器巡检", "en": "Uptime & latency"},
+        {"zh": "闲置手机变监控屏", "en": "Live status charts"}
+      ],
       "summary": {
         "zh": "人不在电脑前也能安心看护线上业务——用 Android 手机或闲置平板实时紧盯网站与服务器在线率、响应速度及趋势图表。",
         "en": "Keep peace of mind when you are away from your desk—turn any Android phone or spare tablet into a live status dashboard for your websites and servers."
@@ -690,8 +835,11 @@
       "feedback_actions": [
         {
           "kind": "support",
-          "label": {"zh": "给我们发邮件", "en": "Email us"},
-          "url": "mailto:breet.jia@gmail.com"
+          "label": {"zh": "邮件反馈", "en": "Email us"},
+          "url_by_locale": {
+            "zh": "mailto:breet.jia@gmail.com?subject=%5BServer-Monitor-Android%5D%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88%E4%B8%8E%E5%BB%BA%E8%AE%AE",
+            "en": "mailto:breet.jia@gmail.com?subject=%5BServer-Monitor-Android%5D%20Feedback%20%26%20Support"
+          }
         }
       ],
       "evidence": [
@@ -727,6 +875,10 @@
       "id": "crossword-paper-maker",
       "icon": "/assets/projects/crossword-paper-maker.png",
       "name": {"zh": "Crossword Paper Maker", "en": "Crossword Paper Maker"},
+      "highlights": [
+        {"zh": "词表一键排卷", "en": "Instant puzzle layout"},
+        {"zh": "高清打印 PDF", "en": "Print-ready PDF"}
+      ],
       "summary": {
         "zh": "老师备课、家长陪娃背单词省时神器——输入词汇表就能自动排版成趣味填字游戏或填空练习卷，一键导出高清 PDF 直接打印。",
         "en": "Save hours making vocabulary worksheets for class or home—drop in any word list to generate custom crossword or fill-in puzzles and export print-ready PDFs."
@@ -753,8 +905,11 @@
       "feedback_actions": [
         {
           "kind": "support",
-          "label": {"zh": "给我们发邮件", "en": "Email us"},
-          "url": "mailto:breet.jia@gmail.com"
+          "label": {"zh": "邮件反馈", "en": "Email us"},
+          "url_by_locale": {
+            "zh": "mailto:breet.jia@gmail.com?subject=%5BCrossword-Paper-Maker%5D%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88%E4%B8%8E%E5%BB%BA%E8%AE%AE",
+            "en": "mailto:breet.jia@gmail.com?subject=%5BCrossword-Paper-Maker%5D%20Feedback%20%26%20Support"
+          }
         }
       ],
       "evidence": [
@@ -767,8 +922,16 @@
     },
     {
       "id": "server-monitor-uwp",
+      "archived": true,
       "icon": "/assets/projects/server-monitor-uwp.png",
       "name": {"zh": "Server Monitor for UWP（经典开源版）", "en": "Server Monitor for UWP (Classic Open Source)"},
+      "related_product": {
+        "id": "server-website-monitor-android",
+        "note": {
+          "zh": "需要开箱即用的移动端监控？推荐直接使用 Android 版「Server & Website Monitor」",
+          "en": "Looking for an instant mobile dashboard? Check out our Android Server & Website Monitor"
+        }
+      },
       "summary": {
         "zh": "想在 Windows 桌面上集中巡检多台网站与服务器状态？也可直接复用我们完整开源的监控客户端工程，按自己的业务需求自由定制。",
         "en": "Monitor multiple websites and server protocols from a native Windows dashboard—or fork our full open-source client to customize your own monitoring tool."
@@ -790,9 +953,17 @@
       ],
       "feedback_actions": [
         {
+          "kind": "support",
+          "label": {"zh": "邮件反馈", "en": "Email us"},
+          "url_by_locale": {
+            "zh": "mailto:breet.jia@gmail.com?subject=%5BServer-Monitor-UWP%5D%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88%E4%B8%8E%E5%BB%BA%E8%AE%AE",
+            "en": "mailto:breet.jia@gmail.com?subject=%5BServer-Monitor-UWP%5D%20Feedback%20%26%20Support"
+          }
+        },
+        {
           "kind": "issues",
           "platforms": ["windows"],
-          "label": {"zh": "在 GitHub 交流反馈", "en": "Feedback on GitHub"},
+          "label": {"zh": "GitHub Issues", "en": "GitHub Issues"},
           "url": "https://github.com/hddevteam/ServerMonitor-for-UWP/issues"
         }
       ],
@@ -812,6 +983,17 @@
       "id": "speechify",
       "icon": "/assets/projects/speechify.png",
       "name": {"zh": "Speechify", "en": "Speechify"},
+      "highlights": [
+        {"zh": "免费开源", "en": "Free & open source"},
+        {"zh": "编辑器内直接配音", "en": "Voiceover in VS Code"}
+      ],
+      "related_product": {
+        "id": "scriptpace",
+        "note": {
+          "zh": "需要真人出镜口播录制？搭配我们的「稿随 ScriptPace」语音自动跟词更轻松",
+          "en": "Recording yourself on camera too? Pair with ScriptPace voice-following teleprompter"
+        }
+      },
       "summary": {
         "zh": "在 VS Code 里选中文字就能生成自然流畅的配音或直接朗读审校——无论是给产品演示视频配旁白，还是用耳朵听查长文稿，不用离开编辑器就能搞定。",
         "en": "Turn notes and scripts into natural-sounding audio right inside VS Code—perfect for generating demo voiceovers or proofreading long docs with your ears."
@@ -846,9 +1028,17 @@
       ],
       "feedback_actions": [
         {
+          "kind": "support",
+          "label": {"zh": "邮件反馈", "en": "Email us"},
+          "url_by_locale": {
+            "zh": "mailto:breet.jia@gmail.com?subject=%5BSpeechify%5D%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88%E4%B8%8E%E5%BB%BA%E8%AE%AE",
+            "en": "mailto:breet.jia@gmail.com?subject=%5BSpeechify%5D%20Feedback%20%26%20Support"
+          }
+        },
+        {
           "kind": "issues",
           "platforms": ["vscode"],
-          "label": {"zh": "提需求或反馈", "en": "Feedback & requests"},
+          "label": {"zh": "GitHub Issues", "en": "GitHub Issues"},
           "url": "https://github.com/hddevteam/speechify/issues"
         }
       ],
@@ -865,6 +1055,17 @@
       "id": "oneclick-markdown-converter",
       "icon": "/assets/projects/oneclick-markdown-converter.png",
       "name": {"zh": "OneClick Markdown Converter", "en": "OneClick Markdown Converter"},
+      "highlights": [
+        {"zh": "免费开源", "en": "Free & open source"},
+        {"zh": "Office / PDF 一键转 Markdown", "en": "1-click Office/PDF to MD"}
+      ],
+      "related_product": {
+        "id": "alwayson-ai",
+        "note": {
+          "zh": "出门在外没网也想随时查阅、翻译和整理资料？试试手机端「备问 AlwaysOn AI」",
+          "en": "Need offline Q&A and translation when you're away from your laptop? Try AlwaysOn AI"
+        }
+      },
       "summary": {
         "zh": "不用再到处复制粘贴调格式——在 VS Code 右键一下，即可把 Word、Excel、PDF 和 PPT 快速转成干净易读的 Markdown，整理知识库或喂给 AI 都更省心。",
         "en": "Stop copy-pasting messy office files—right-click in VS Code to turn Word, Excel, PDF, and PowerPoint documents into clean Markdown ready for docs, wikis, or AI."
@@ -899,9 +1100,17 @@
       ],
       "feedback_actions": [
         {
+          "kind": "support",
+          "label": {"zh": "邮件反馈", "en": "Email us"},
+          "url_by_locale": {
+            "zh": "mailto:breet.jia@gmail.com?subject=%5BOneClick-Markdown-Converter%5D%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88%E4%B8%8E%E5%BB%BA%E8%AE%AE",
+            "en": "mailto:breet.jia@gmail.com?subject=%5BOneClick-Markdown-Converter%5D%20Feedback%20%26%20Support"
+          }
+        },
+        {
           "kind": "issues",
           "platforms": ["vscode"],
-          "label": {"zh": "提需求或反馈", "en": "Feedback & requests"},
+          "label": {"zh": "GitHub Issues", "en": "GitHub Issues"},
           "url": "https://github.com/hddevteam/vscode-md-converter/issues"
         }
       ],
@@ -921,6 +1130,17 @@
       "id": "cuemode",
       "icon": "/assets/projects/cuemode.png",
       "name": {"zh": "CueMode", "en": "CueMode"},
+      "highlights": [
+        {"zh": "免费开源", "en": "Free & open source"},
+        {"zh": "支持提词镜翻转", "en": "Mirror & focus mode"}
+      ],
+      "related_product": {
+        "id": "scriptpace",
+        "note": {
+          "zh": "想要声音说到哪台词自动跟到哪、还能边读边录？试试我们的旗舰应用「稿随 ScriptPace」",
+          "en": "Want voice-following scroll, built-in Mac recording & Watch remote? Upgrade to ScriptPace"
+        }
+      },
       "summary": {
         "zh": "写完 Markdown 讲稿直接一键开讲——把你熟悉的 VS Code 变成清爽顺手的专业提词器，录技术分享、做线上演示眼神更自然，还支持提词镜翻转与焦点高亮。",
         "en": "Go straight from writing Markdown notes to presenting with confidence—turn VS Code into a clean teleprompter with focus highlighting, custom themes, and mirror mode."
@@ -955,9 +1175,17 @@
       ],
       "feedback_actions": [
         {
+          "kind": "support",
+          "label": {"zh": "邮件反馈", "en": "Email us"},
+          "url_by_locale": {
+            "zh": "mailto:breet.jia@gmail.com?subject=%5BCueMode%5D%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88%E4%B8%8E%E5%BB%BA%E8%AE%AE",
+            "en": "mailto:breet.jia@gmail.com?subject=%5BCueMode%5D%20Feedback%20%26%20Support"
+          }
+        },
+        {
           "kind": "issues",
           "platforms": ["vscode"],
-          "label": {"zh": "提需求或反馈", "en": "Feedback & requests"},
+          "label": {"zh": "GitHub Issues", "en": "GitHub Issues"},
           "url": "https://github.com/hddevteam/cuemode/issues"
         }
       ],
@@ -974,6 +1202,10 @@
       "id": "smart-form-filler",
       "icon": "/assets/projects/smart-form-filler.png",
       "name": {"zh": "Smart Form Filler", "en": "Smart Form Filler"},
+      "highlights": [
+        {"zh": "免费开源", "en": "Free & open source"},
+        {"zh": "智能提取与自动填表", "en": "Smart extract & fill"}
+      ],
       "summary": {
         "zh": "告别繁琐重复的网页填表——在 Chrome 或 Edge 中自动识别页面信息并智能匹配填入字段，把机械录入的时间省下来留给真正重要的事。",
         "en": "Stop retyping the same details into endless web forms—extract info from any page and auto-fill fields intelligently in Chrome or Edge."
@@ -1009,9 +1241,17 @@
       ],
       "feedback_actions": [
         {
+          "kind": "support",
+          "label": {"zh": "邮件反馈", "en": "Email us"},
+          "url_by_locale": {
+            "zh": "mailto:breet.jia@gmail.com?subject=%5BSmart-Form-Filler%5D%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88%E4%B8%8E%E5%BB%BA%E8%AE%AE",
+            "en": "mailto:breet.jia@gmail.com?subject=%5BSmart-Form-Filler%5D%20Feedback%20%26%20Support"
+          }
+        },
+        {
           "kind": "issues",
           "platforms": ["browser"],
-          "label": {"zh": "提需求或反馈", "en": "Feedback & requests"},
+          "label": {"zh": "GitHub Issues", "en": "GitHub Issues"},
           "url": "https://github.com/hddevteam/smart-form-filler/issues/new/choose"
         }
       ],
@@ -1028,6 +1268,17 @@
       "id": "azure-chatgpt-demo",
       "icon": "/assets/projects/azure-chatgpt-demo.png",
       "name": {"zh": "Azure ChatGPT Demo", "en": "Azure ChatGPT Demo"},
+      "highlights": [
+        {"zh": "免费开源自托管", "en": "Self-hosted & MIT"},
+        {"zh": "团队私有 AI 工作台", "en": "Private team AI chat"}
+      ],
+      "related_product": {
+        "id": "alwayson-ai",
+        "note": {
+          "zh": "不想自己搭服务、希望手机断网也能直接问 AI？试试「备问 AlwaysOn AI」",
+          "en": "Prefer zero-setup offline AI right on your phone? Try AlwaysOn AI"
+        }
+      },
       "summary": {
         "zh": "想为团队或自己快速搭一套专属的私有 AI 对话工作台？开箱即用的自托管聊天界面，数据掌控在自己手中，几步配置即可上线使用。",
         "en": "Want a private AI chat workspace you fully control? Spin up your own self-hosted Azure OpenAI web app in minutes for personal or team use."
@@ -1055,9 +1306,17 @@
       ],
       "feedback_actions": [
         {
+          "kind": "support",
+          "label": {"zh": "邮件反馈", "en": "Email us"},
+          "url_by_locale": {
+            "zh": "mailto:breet.jia@gmail.com?subject=%5BAzure-ChatGPT-Demo%5D%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88%E4%B8%8E%E5%BB%BA%E8%AE%AE",
+            "en": "mailto:breet.jia@gmail.com?subject=%5BAzure-ChatGPT-Demo%5D%20Feedback%20%26%20Support"
+          }
+        },
+        {
           "kind": "issues",
           "platforms": ["web"],
-          "label": {"zh": "提需求或反馈", "en": "Feedback & requests"},
+          "label": {"zh": "GitHub Issues", "en": "GitHub Issues"},
           "url": "https://github.com/hddevteam/Azure-chatGPT-demo/issues"
         }
       ],
@@ -1074,6 +1333,16 @@
       "id": "openclaw-app-idea-lab",
       "icon": "/assets/projects/openclaw-app-idea-lab.svg",
       "name": {"zh": "OpenClaw App Idea Lab", "en": "OpenClaw App Idea Lab"},
+      "highlights": [
+        {"zh": "AI 调研与原型验证", "en": "AI research & prototyping"}
+      ],
+      "related_product": {
+        "id": "inspirationdraft",
+        "note": {
+          "zh": "平时走路或睡前突然冒出新点子？先用 iOS 端「灵感稿 InspirationDraft」随手接住",
+          "en": "Want to capture raw product sparks on the go first? Try InspirationDraft on iPhone"
+        }
+      },
       "summary": {
         "zh": "脑海里有个新产品点子，想知道值不值得做？帮你把模糊想法快速梳理成痛点调研与可交互原型，在真正投入开发前先看清产品方向。",
         "en": "Got a raw app idea? Turn early sparks into structured market research and interactive prototypes so you can validate what to build before writing production code."
@@ -1100,9 +1369,17 @@
       ],
       "feedback_actions": [
         {
+          "kind": "support",
+          "label": {"zh": "邮件反馈", "en": "Email us"},
+          "url_by_locale": {
+            "zh": "mailto:breet.jia@gmail.com?subject=%5BOpenClaw-App-Idea-Lab%5D%20%E4%BD%BF%E7%94%A8%E5%8F%8D%E9%A6%88%E4%B8%8E%E5%BB%BA%E8%AE%AE",
+            "en": "mailto:breet.jia@gmail.com?subject=%5BOpenClaw-App-Idea-Lab%5D%20Feedback%20%26%20Support"
+          }
+        },
+        {
           "kind": "issues",
           "platforms": ["web"],
-          "label": {"zh": "提需求或反馈", "en": "Feedback & requests"},
+          "label": {"zh": "GitHub Issues", "en": "GitHub Issues"},
           "url": "https://github.com/hddevteam/openclaw-app-idea-lab/issues"
         }
       ],
