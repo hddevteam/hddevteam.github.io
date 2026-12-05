@@ -9,10 +9,10 @@ from urllib.parse import urlparse
 from xml.etree import ElementTree
 
 try:
-    from .build_site import SITE_ROOT, load_catalog
+    from .build_site import SITE_ROOT, load_catalog, sitemap_urls
     from .validate_catalog import project_display_groups
 except ImportError:
-    from build_site import SITE_ROOT, load_catalog
+    from build_site import SITE_ROOT, load_catalog, sitemap_urls
     from validate_catalog import project_display_groups
 
 
@@ -150,7 +150,7 @@ def check_site(root: Path) -> list[str]:
         for project in catalog["projects"]
     }
     expected_card_count = sum(len(groups) for groups in expected_groups.values())
-    expected_routes = {canonical for _, canonical in LOCALES.values()}
+    expected_routes = set(sitemap_urls(catalog))
 
     for locale, (relative_path, canonical) in LOCALES.items():
         page_path = root / relative_path
@@ -216,7 +216,7 @@ def check_site(root: Path) -> list[str]:
                 for node in sitemap.findall("sm:url/sm:loc", SITEMAP_NAMESPACE)
             }
             if locations != expected_routes:
-                errors.append("sitemap.xml must contain only the canonical Chinese and English routes")
+                errors.append("sitemap.xml must contain the canonical portfolio routes and listed product pages")
         except ElementTree.ParseError as error:
             errors.append(f"sitemap.xml is invalid: {error}")
 

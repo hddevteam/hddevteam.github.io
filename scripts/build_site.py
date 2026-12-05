@@ -6,6 +6,7 @@ import html
 import json
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit, urlunsplit
 
 try:
     from .validate_catalog import PLATFORM_GROUPS, PLATFORM_TO_GROUP, project_display_groups, validate_catalog
@@ -958,7 +959,7 @@ def build_site(root: Path) -> None:
         "User-agent: *\nAllow: /\n\nSitemap: https://hddevteam.github.io/sitemap.xml\n",
         encoding="utf-8",
     )
-    urls = (f"{SITE_ROOT}/", f"{SITE_ROOT}/en/")
+    urls = sitemap_urls(catalog)
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -966,6 +967,22 @@ def build_site(root: Path) -> None:
         + "</urlset>\n"
     )
     (root / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+
+
+def sitemap_urls(catalog: dict) -> tuple[str, ...]:
+    """Return canonical portfolio routes and project pages hosted on this site."""
+    urls = [f"{SITE_ROOT}/", f"{SITE_ROOT}/en/"]
+    for project in catalog["projects"]:
+        for action in project.get("actions", []):
+            if action.get("kind") not in {"website", "demo"}:
+                continue
+            parts = urlsplit(action.get("url", ""))
+            if parts.scheme != "https" or parts.netloc.lower() != "hddevteam.github.io":
+                continue
+            url = urlunsplit((parts.scheme, parts.netloc.lower(), parts.path, "", ""))
+            if url and url not in urls:
+                urls.append(url)
+    return tuple(urls)
 
 
 def main() -> int:

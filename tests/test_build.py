@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from xml.etree import ElementTree
 
-from scripts.build_site import build_site, load_catalog, render_page
+from scripts.build_site import build_site, load_catalog, render_page, sitemap_urls
 from scripts.check_site import check_site
 from scripts.validate_catalog import project_display_groups
 
@@ -261,7 +261,7 @@ class SiteBuildTests(unittest.TestCase):
         for group in used_groups:
             self.assertIn(f'data-platform-section="{group}"', page)
 
-    def test_sitemap_contains_only_canonical_locale_pages(self):
+    def test_sitemap_contains_canonical_locale_and_product_pages(self):
         build_site(ROOT)
         sitemap = ElementTree.parse(ROOT / "sitemap.xml")
         namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
@@ -272,7 +272,7 @@ class SiteBuildTests(unittest.TestCase):
 
         self.assertEqual(
             locations,
-            {"https://hddevteam.github.io/", "https://hddevteam.github.io/en/"},
+            set(sitemap_urls(self.catalog)),
         )
 
     def test_robots_allows_catalog_routes(self):
