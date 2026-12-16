@@ -329,7 +329,10 @@
           "kind": "website",
           "primary": false,
           "label": {"zh": "了解功能亮点", "en": "See how it works"},
-          "url": "https://inspiration-draft.github.io/"
+          "url_by_locale": {
+            "zh": "https://inspiration-draft.github.io/zh-hans/",
+            "en": "https://inspiration-draft.github.io/"
+          }
         }
       ],
       "feedback_actions": [
