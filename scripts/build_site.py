@@ -123,7 +123,7 @@ COPY = {
     "en": {
         "lang": "en",
         "og_locale": "en_US",
-        "title": "HDDevTeam | Thoughtful Apps & Tools for Everyday Work, Life & Creativity",
+        "title": "HDDevTeam | Apps & Tools for Work and Everyday Life",
         "description": "Discover focused apps and productivity tools we build for iPhone, Android, Mac, Apple Watch, VS Code, and the web—designed to save you time in recording, family tracking, and daily workflows.",
         "skip_link": "Skip to main content",
         "language_nav_label": "Language",
