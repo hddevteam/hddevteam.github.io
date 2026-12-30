@@ -202,7 +202,7 @@ class CatalogValidationTests(unittest.TestCase):
         project = make_project(feedback_actions=[{
             "kind": "support",
             "label": {"zh": "邮件反馈", "en": "Email us"},
-            "url": "mailto:breet.jia@gmail.com?subject=%5BSample-App%5D%20Feedback",
+            "url": "mailto:ming2025tech@gmail.com?subject=%5BSample-App%5D%20Feedback",
         }])
 
         self.assertEqual(self.errors_for(project), [])
